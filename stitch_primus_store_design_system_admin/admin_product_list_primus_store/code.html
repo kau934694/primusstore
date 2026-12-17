@@ -1,0 +1,611 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produk Admin — Primus Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'destructive': '#991B1B',
+        'on-destructive': '#FFFFFF',
+        'badge-info-bg': '#DBEAFE',
+        'badge-info-text': '#1D4ED8',
+        'badge-warning-bg': '#FEF3C7',
+        'badge-warning-text': '#B45309',
+        'badge-success-bg': '#DCFCE7',
+        'badge-success-text': '#166534',
+        'badge-error-bg': '#FEE2E2',
+        'badge-error-text': '#991B1B',
+        'admin-bg': '#F8FAFC',
+        'admin-surface': '#F1F5F9',
+        'admin-border': '#E2E8F0',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F2447',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1E293B',
+        'light-surface': '#EEF2F8',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#DBE3EE',
+        'light-icon': '#94A3B8',
+        'dark-primary': '#C9660A',
+        'dark-on-primary': '#0F1725',
+        'dark-secondary': '#16325C',
+        'dark-on-secondary': '#E2E8F0',
+        'dark-background': '#0F1725',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#151E2E',
+        'dark-on-surface': '#E2E8F0',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#223047',
+        'dark-icon': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-mobile': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-price': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-shadow { box-shadow: 0 1px 2px rgba(15, 36, 71, 0.06); }
+    .row-selected { box-shadow: inset 3px 0 0 #B45309; }
+  </style>
+</head>
+<body class="bg-admin-bg text-light-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] w-full flex bg-admin-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navy Sidebar (260px) -->
+    <aside style="width: 260px;" class="shrink-0 min-h-[1024px] bg-light-secondary text-light-on-secondary flex flex-col border-r border-dark-border" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-lg py-md border-b border-dark-border flex items-center justify-between gap-xs">
+        <div class="flex items-center gap-xs">
+          <svg class="w-7 h-7 text-light-on-secondary shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="3" y="3" width="22" height="22" rx="4"></rect>
+            <line x1="10.5" y1="3" x2="10.5" y2="25"></line>
+            <line x1="17.5" y1="3" x2="17.5" y2="25"></line>
+            <line x1="3" y1="10.5" x2="25" y2="10.5"></line>
+            <line x1="3" y1="17.5" x2="25" y2="17.5"></line>
+            <circle cx="21" cy="7" r="2" fill="#B45309" stroke="none"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="h3" class="font-h3 text-h3 text-light-on-secondary tracking-tight">Primus Store</span>
+            <span data-design-text-token="small" class="font-small text-small text-dark-on-surface-muted">Admin Panel</span>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Admin" class="flex-1 py-md flex flex-col gap-1">
+        <a href="#dashboard" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body" class="font-body text-body">Dashboard</span>
+        </a>
+
+        <!-- Active: Produk with copper bar at left edge -->
+        <a href="#produk" class="relative min-h-[44px] px-lg flex items-center gap-sm bg-dark-secondary text-light-on-secondary font-semibold transition-colors duration-state-change">
+          <span class="absolute left-0 top-0 bottom-0 w-1 bg-light-primary" aria-hidden="true"></span>
+          <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">extension</span>
+          <span data-design-text-token="body" class="font-body text-body font-semibold">Produk</span>
+          <span class="ml-auto w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+        </a>
+
+        <a href="#kategori" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">category</span>
+          <span data-design-text-token="body" class="font-body text-body">Kategori</span>
+        </a>
+
+        <a href="#order" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="body" class="font-body text-body">Order</span>
+        </a>
+
+        <a href="#user" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">group</span>
+          <span data-design-text-token="body" class="font-body text-body">User</span>
+        </a>
+
+        <a href="#voucher" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">confirmation_number</span>
+          <span data-design-text-token="body" class="font-body text-body">Voucher</span>
+        </a>
+
+        <a href="#laporan" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="body" class="font-body text-body">Laporan Penjualan</span>
+        </a>
+
+        <a href="#pengaturan" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+          <span data-design-text-token="body" class="font-body text-body">Pengaturan</span>
+        </a>
+
+        <a href="#audit-log" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+          <span data-design-text-token="body" class="font-body text-body">Audit Log</span>
+        </a>
+      </nav>
+
+      <div class="px-lg py-md border-t border-dark-border flex items-center gap-xs">
+        <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted shrink-0" aria-hidden="true">local_shipping</span>
+        <span data-design-text-token="small" class="font-small text-small text-dark-on-surface-muted">Kurir: Primus Send</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Bar -->
+      <header class="bg-white border-b border-admin-border px-lg py-sm flex items-center justify-between gap-md">
+        <div class="flex items-center gap-xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+          <span data-design-text-token="small" class="font-small text-small text-light-on-surface-muted">Katalog Admin</span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary inline-flex items-center gap-xs hover:bg-admin-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="body" class="font-body text-body font-semibold">Notifikasi</span>
+            <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+          </button>
+
+          <div class="flex items-center gap-xs pl-xs border-l border-admin-border">
+            <div class="w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center font-mono text-mono-code font-semibold shrink-0" aria-hidden="true">
+              RA
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="body" class="font-body text-body font-semibold text-light-secondary">Raka Pratama</span>
+              <span data-design-text-token="small" class="font-small text-small text-light-on-surface-muted">Kepala Operasional</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main style="max-width: 1280px;" class="w-full mx-auto p-lg flex flex-col gap-md">
+
+        <!-- Page Header -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="h1" class="font-h1 text-h1 text-light-secondary">Produk</h1>
+            <p data-design-text-token="small" class="font-small text-small text-light-on-surface-muted">Kelola katalog teka-teki mekanis, varian, harga Rupiah, dan ketersediaan stok.</p>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <button type="button" class="min-h-[44px] px-md rounded-md border border-light-secondary bg-white text-light-secondary inline-flex items-center gap-xs hover:bg-admin-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+              <span data-design-text-token="body" class="font-body text-body font-semibold">Update Massal Harga/Stok</span>
+            </button>
+
+            <button type="button" class="min-h-[44px] px-md rounded-md bg-light-primary text-light-on-primary inline-flex items-center gap-xs hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+              <span data-design-text-token="body" class="font-body text-body font-semibold">+ Tambah Produk</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Toolbar: Search, Filters, View Count -->
+        <section aria-label="Filter Produk" class="bg-white border border-admin-border rounded-md p-md card-shadow flex flex-wrap items-center justify-between gap-sm">
+          <div class="flex flex-wrap items-center gap-sm flex-1">
+            <!-- Search Input -->
+            <div class="relative flex items-center min-w-[260px] flex-1 max-w-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-icon absolute left-sm pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" aria-label="Cari produk" placeholder="Cari nama produk atau SKU..." class="w-full h-[44px] pl-10 pr-sm rounded-sm border border-admin-border bg-admin-bg text-body text-light-on-background placeholder:text-light-icon focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+            </div>
+
+            <!-- Filter: Kategori -->
+            <select aria-label="Filter Kategori" class="h-[44px] pl-sm pr-xl rounded-sm border border-admin-border bg-admin-bg font-body text-body text-light-on-background focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+              <option selected>Kategori: Semua</option>
+              <option>Speedcube</option>
+              <option>Kayu Burr</option>
+              <option>Gear Puzzle</option>
+              <option>Set Mekanik</option>
+            </select>
+
+            <!-- Filter: Status -->
+            <select aria-label="Filter Status" class="h-[44px] pl-sm pr-xl rounded-sm border border-admin-border bg-admin-bg font-body text-body text-light-on-background focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+              <option selected>Status: Semua</option>
+              <option>Aktif</option>
+              <option>Nonaktif</option>
+            </select>
+
+            <!-- Filter: Stok -->
+            <select aria-label="Filter Stok" class="h-[44px] pl-sm pr-xl rounded-sm border border-admin-border bg-admin-bg font-body text-body text-light-on-background focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+              <option selected>Stok: Semua</option>
+              <option>Rendah (≤ 5)</option>
+              <option>Habis (0)</option>
+            </select>
+          </div>
+
+          <span data-design-text-token="small" class="font-small text-small text-light-on-surface-muted font-mono tabular-nums">
+            Menampilkan 1–5 dari 24 produk
+          </span>
+        </section>
+
+        <!-- Bulk-Action Bar -->
+        <div role="region" aria-label="Aksi Massal" class="bg-light-surface border border-light-primary/40 rounded-md px-md py-xs flex flex-wrap items-center justify-between gap-sm">
+          <div class="flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <span data-design-text-token="body" class="font-body text-body font-semibold text-light-secondary">3 dipilih:</span>
+            <span data-design-text-token="small" class="font-small text-small text-light-on-surface-muted">Nonaktifkan, Ubah harga</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <button type="button" class="min-h-[44px] px-sm rounded-md border border-light-secondary bg-white text-light-secondary font-body text-body font-semibold hover:bg-admin-surface">
+              Nonaktifkan
+            </button>
+            <button type="button" class="min-h-[44px] px-sm rounded-md bg-light-primary text-light-on-primary font-body text-body font-semibold hover:opacity-90">
+              Ubah harga
+            </button>
+          </div>
+        </div>
+
+        <!-- Data Table -->
+        <article class="bg-white border border-admin-border rounded-md card-shadow overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="sticky top-0 z-10 bg-admin-surface border-b border-admin-border">
+                <tr>
+                  <th class="w-12 px-md py-sm">
+                    <input type="checkbox" aria-label="Pilih semua produk" class="w-4 h-4 rounded-sm border-admin-border text-light-primary focus:ring-light-primary">
+                  </th>
+                  <th class="px-sm py-sm font-small text-small font-semibold text-light-on-surface-muted">Produk</th>
+                  <th class="px-md py-sm font-small text-small font-semibold text-light-on-surface-muted text-right">Jumlah Varian</th>
+                  <th class="px-md py-sm font-small text-small font-semibold text-light-on-surface-muted text-right">Rentang Harga</th>
+                  <th class="px-md py-sm font-small text-small font-semibold text-light-on-surface-muted text-right">Total Stok</th>
+                  <th class="px-md py-sm font-small text-small font-semibold text-light-on-surface-muted">Status</th>
+                  <th class="px-md py-sm font-small text-small font-semibold text-light-on-surface-muted text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-admin-border">
+                <!-- Row 1 (Selected: 3px copper left border) -->
+                <tr class="bg-light-surface/40 hover:bg-admin-bg row-selected transition-colors duration-state-change">
+                  <td class="px-md py-sm">
+                    <input type="checkbox" checked aria-label="Pilih Speedcube 3x3 Magnetik Pro" class="w-4 h-4 rounded-sm border-admin-border text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-sm py-sm">
+                    <div class="flex items-center gap-sm">
+                      <div class="w-11 h-11 rounded-sm bg-light-surface border border-light-border flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-light-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <rect x="4" y="4" width="16" height="16" rx="2"></rect><line x1="9.3" y1="4" x2="9.3" y2="20"></line><line x1="14.7" y1="4" x2="14.7" y2="20"></line><line x1="4" y1="9.3" x2="20" y2="9.3"></line><line x1="4" y1="14.7" x2="20" y2="14.7"></line>
+                        </svg>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-body text-body font-semibold text-light-secondary">Speedcube 3x3 Magnetik Pro</span>
+                        <span class="font-small text-small text-light-on-surface-muted">Speedcube · Usia 6–12 &amp; Kolektor</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm font-mono text-mono-code text-light-secondary text-right tabular-nums">3</td>
+                  <td class="px-md py-sm font-mono text-mono-code text-light-secondary text-right tabular-nums whitespace-nowrap">Rp149.000 – Rp219.000</td>
+                  <td class="px-md py-sm text-right">
+                    <span class="font-mono text-mono-code text-light-secondary tabular-nums">42</span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center gap-1.5 px-xs py-1 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-badge-success-text" aria-hidden="true"></span>
+                      Aktif
+                    </span>
+                  </td>
+                  <td class="px-md py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary inline-flex items-center gap-1 hover:bg-admin-surface">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        <span class="font-small text-small font-semibold">Ubah</span>
+                      </button>
+                      <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-on-surface-muted inline-flex items-center gap-1 hover:bg-admin-surface">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility_off</span>
+                        <span class="font-small text-small font-semibold">Nonaktifkan</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2 (Selected: 3px copper left border + Low Stock amber badge) -->
+                <tr class="bg-light-surface/40 hover:bg-admin-bg row-selected transition-colors duration-state-change">
+                  <td class="px-md py-sm">
+                    <input type="checkbox" checked aria-label="Pilih Kubus Kayu Burr 12-Batang" class="w-4 h-4 rounded-sm border-admin-border text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-sm py-sm">
+                    <div class="flex items-center gap-sm">
+                      <div class="w-11 h-11 rounded-sm bg-light-surface border border-light-border flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-light-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M8 3h8v18H8z"></path><path d="M3 8h18v8H3z"></path>
+                        </svg>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-body text-body font-semibold text-light-secondary">Kubus Kayu Burr 12-Batang</span>
+                        <span class="font-small text-small text-light-on-surface-muted">Kayu Burr · Level 4</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm font-mono text-mono-code text-light-secondary text-right tabular-nums">2</td>
+                  <td class="px-md py-sm font-mono text-mono-code text-light-secondary text-right tabular-nums whitespace-nowrap">Rp185.000 – Rp240.000</td>
+                  <td class="px-md py-sm text-right">
+                    <span class="inline-flex items-center px-xs py-0.5 rounded-sm bg-badge-warning-bg text-badge-warning-text font-mono text-mono-code font-semibold tabular-nums">2 · Rendah</span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center gap-1.5 px-xs py-1 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-badge-success-text" aria-hidden="true"></span>
+                      Aktif
+                    </span>
+                  </td>
+                  <td class="px-md py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary inline-flex items-center gap-1 hover:bg-admin-surface">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        <span class="font-small text-small font-semibold">Ubah</span>
+                      </button>
+                      <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-on-surface-muted inline-flex items-center gap-1 hover:bg-admin-surface">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility_off</span>
+                        <span class="font-small text-small font-semibold">Nonaktifkan</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3 (Selected: 3px copper left border) -->
+                <tr class="bg-light-surface/40 hover:bg-admin-bg row-selected transition-colors duration-state-change">
+                  <td class="px-md py-sm">
+                    <input type="checkbox" checked aria-label="Pilih Gear Cube Mekanik 3x3" class="w-4 h-4 rounded-sm border-admin-border text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-sm py-sm">
+                    <div class="flex items-center gap-sm">
+                      <div class="w-11 h-11 rounded-sm bg-light-surface border border-light-border flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-light-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <circle cx="12" cy="12" r="5"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+                        </svg>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-body text-body font-semibold text-light-secondary">Gear Cube Mekanik 3x3</span>
+                        <span class="font-small text-small text-light-on-surface-muted">Gear Puzzle · Level 3</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm font-mono text-mono-code text-light-secondary text-right tabular-nums">1</td>
+                  <td class="px-md py-sm font-mono text-mono-code text-light-secondary text-right tabular-nums whitespace-nowrap">Rp165.000</td>
+                  <td class="px-md py-sm text-right">
+                    <span class="font-mono text-mono-code text-light-secondary tabular-nums">19</span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center gap-1.5 px-xs py-1 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-badge-success-text" aria-hidden="true"></span>
+                      Aktif
+                    </span>
+                  </td>
+                  <td class="px-md py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary inline-flex items-center gap-1 hover:bg-admin-surface">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        <span class="font-small text-small font-semibold">Ubah</span>
+                      </button>
+                      <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-on-surface-muted inline-flex items-center gap-1 hover:bg-admin-surface">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility_off</span>
+                        <span class="font-small text-small font-semibold">Nonaktifkan</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4 (Unselected, Low Stock) -->
+                <tr class="hover:bg-admin-bg transition-colors duration-state-change">
+                  <td class="px-md py-sm">
+                    <input type="checkbox" aria-label="Pilih Set Rakit Lokomotif Kayu" class="w-4 h-4 rounded-sm border-admin-border text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-sm py-sm">
+                    <div class="flex items-center gap-sm">
+                      <div class="w-11 h-11 rounded-sm bg-light-surface border border-light-border flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-light-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <rect x="3" y="9" width="18" height="8" rx="2"></rect><circle cx="8" cy="18" r="2"></circle><circle cx="16" cy="18" r="2"></circle>
+                        </svg>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-body text-body font-semibold text-light-secondary">Set Rakit Lokomotif Kayu</span>
+                        <span class="font-small text-small text-light-on-surface-muted">Set Mekanik · Usia 10+ tahun</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm font-mono text-mono-code text-light-secondary text-right tabular-nums">2</td>
+                  <td class="px-md py-sm font-mono text-mono-code text-light-secondary text-right tabular-nums whitespace-nowrap">Rp349.000 – Rp420.000</td>
+                  <td class="px-md py-sm text-right">
+                    <span class="inline-flex items-center px-xs py-0.5 rounded-sm bg-badge-warning-bg text-badge-warning-text font-mono text-mono-code font-semibold tabular-nums">3 · Rendah</span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center gap-1.5 px-xs py-1 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-badge-success-text" aria-hidden="true"></span>
+                      Aktif
+                    </span>
+                  </td>
+                  <td class="px-md py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary inline-flex items-center gap-1 hover:bg-admin-surface">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        <span class="font-small text-small font-semibold">Ubah</span>
+                      </button>
+                      <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-on-surface-muted inline-flex items-center gap-1 hover:bg-admin-surface">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility_off</span>
+                        <span class="font-small text-small font-semibold">Nonaktifkan</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5 (Nonaktif grey badge) -->
+                <tr class="hover:bg-admin-bg transition-colors duration-state-change">
+                  <td class="px-md py-sm">
+                    <input type="checkbox" aria-label="Pilih Piramida Kayu Kunci Rahasia" class="w-4 h-4 rounded-sm border-admin-border text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-sm py-sm">
+                    <div class="flex items-center gap-sm">
+                      <div class="w-11 h-11 rounded-sm bg-light-surface border border-light-border flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-light-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <polygon points="12,3 21,19 3,19"></polygon>
+                        </svg>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-body text-body font-semibold text-light-on-surface-muted">Piramida Kayu Kunci Rahasia</span>
+                        <span class="font-small text-small text-light-on-surface-muted">Kayu Burr · Edisi Terbatas</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm font-mono text-mono-code text-light-on-surface-muted text-right tabular-nums">1</td>
+                  <td class="px-md py-sm font-mono text-mono-code text-light-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp125.000</td>
+                  <td class="px-md py-sm text-right">
+                    <span class="font-mono text-mono-code text-light-on-surface-muted tabular-nums">0</span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center gap-1.5 px-xs py-1 rounded-sm bg-admin-surface border border-admin-border text-light-on-surface-muted font-small text-small font-semibold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-light-icon" aria-hidden="true"></span>
+                      Nonaktif
+                    </span>
+                  </td>
+                  <td class="px-md py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary inline-flex items-center gap-1 hover:bg-admin-surface">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        <span class="font-small text-small font-semibold">Ubah</span>
+                      </button>
+                      <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary inline-flex items-center gap-1 hover:bg-admin-surface">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                        <span class="font-small text-small font-semibold">Aktifkan</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Footer Pagination -->
+          <footer class="px-md py-sm border-t border-admin-border bg-admin-bg flex items-center justify-between gap-sm">
+            <span class="font-small text-small text-light-on-surface-muted font-mono tabular-nums">Halaman 1 dari 5</span>
+            <div class="flex items-center gap-xs">
+              <button type="button" disabled class="min-h-[44px] px-sm rounded-md border border-admin-border bg-admin-surface text-light-icon font-small text-small font-semibold cursor-not-allowed">
+                Sebelumnya
+              </button>
+              <button type="button" aria-current="page" class="min-w-[44px] min-h-[44px] rounded-md bg-light-secondary text-light-on-secondary font-mono text-mono-code font-semibold">1</button>
+              <button type="button" class="min-w-[44px] min-h-[44px] rounded-md border border-admin-border bg-white text-light-secondary font-mono text-mono-code hover:bg-admin-surface">2</button>
+              <button type="button" class="min-w-[44px] min-h-[44px] rounded-md border border-admin-border bg-white text-light-secondary font-mono text-mono-code hover:bg-admin-surface">3</button>
+              <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary font-small text-small font-semibold hover:bg-admin-surface">
+                Berikutnya
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- State Reference Frames: Skeleton Loading & Empty State -->
+        <section aria-label="Referensi State Tabel" class="grid grid-cols-12 gap-lg pt-sm">
+          <!-- Skeleton-Loading Frame -->
+          <article class="col-span-6 bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-sm">
+            <header class="flex items-center justify-between pb-xs border-b border-admin-border">
+              <span class="font-small text-small font-semibold text-light-on-surface-muted">State: Memuat (Skeleton)</span>
+            </header>
+            <div class="flex flex-col gap-sm" aria-busy="true" aria-label="Memuat daftar produk">
+              <div class="flex items-center gap-sm">
+                <div class="w-10 h-10 rounded-sm bg-admin-surface shrink-0"></div>
+                <div class="flex-1 flex flex-col gap-xs">
+                  <div class="h-3.5 w-3/5 rounded-sm bg-admin-surface"></div>
+                  <div class="h-2.5 w-2/5 rounded-sm bg-admin-bg"></div>
+                </div>
+                <div class="h-4 w-20 rounded-sm bg-admin-surface"></div>
+              </div>
+              <div class="flex items-center gap-sm">
+                <div class="w-10 h-10 rounded-sm bg-admin-surface shrink-0"></div>
+                <div class="flex-1 flex flex-col gap-xs">
+                  <div class="h-3.5 w-2/3 rounded-sm bg-admin-surface"></div>
+                  <div class="h-2.5 w-1/3 rounded-sm bg-admin-bg"></div>
+                </div>
+                <div class="h-4 w-20 rounded-sm bg-admin-surface"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Empty State Frame -->
+          <article class="col-span-6 bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col items-center justify-center text-center gap-xs">
+            <span class="material-symbols-outlined text-[32px] text-light-icon" aria-hidden="true">inventory_2</span>
+            <h3 data-design-text-token="h3" class="font-h3 text-h3 text-light-secondary">Belum ada produk</h3>
+            <p class="font-small text-small text-light-on-surface-muted">Tambahkan produk teka-teki pertama untuk mulai berjualan.</p>
+            <button type="button" class="mt-1 min-h-[44px] px-md rounded-md bg-light-primary text-light-on-primary inline-flex items-center gap-xs hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span class="font-body text-body font-semibold">+ Tambah Produk</span>
+            </button>
+          </article>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+
+
+</body></html>

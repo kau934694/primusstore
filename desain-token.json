@@ -1,0 +1,85 @@
+{
+  "$schema": "Primus Store Design Tokens (machine-readable)",
+  "note": "Satu sumber design tokens. Di-generate ke CSS variables + Tailwind config untuk user-app & admin-app. Konsisten dengan theme.md.",
+  "color": {
+    "brand": {
+      "primary":   { "light": "#B45309", "dark": "#C9660A", "usage": "Accent aksi utama (CTA, link aktif, highlight)" },
+      "secondary": { "light": "#0F2447", "dark": "#16325C", "usage": "Navy — header, sidebar, heading" },
+      "tertiary":  { "light": "#1D4ED8", "dark": "#2F5FE8", "usage": "Informasi / link sekunder / elemen tracking" }
+    },
+    "neutral": {
+      "50":  { "light": "#F8F9FB", "dark": "#0F1725", "usage": "Background halaman" },
+      "100": { "light": "#EEF2F8", "dark": "#151E2E", "usage": "Surface / card" },
+      "200": { "light": "#DBE3EE", "dark": "#223047", "usage": "Border" },
+      "400": { "light": "#94A3B8", "dark": "#5B6B82", "usage": "Icon / divider" },
+      "600": { "light": "#475569", "dark": "#94A3B8", "usage": "Teks sekunder / sub" },
+      "900": { "light": "#1E293B", "dark": "#E2E8F0", "usage": "Teks utama (dark mode dibalik)" }
+    },
+    "status": {
+      "new":       { "value": "#1D4ED8", "bg": "#DBEAFE", "usage": "order.status=new, pending" },
+      "processing":{ "value": "#B45309", "bg": "#FEF3C7", "usage": "order.status=processing, sedang verifikasi" },
+      "ready":     { "value": "#166534", "bg": "#DCFCE7", "usage": "siap-pickup (SLA O5 tercapai)" },
+      "shipped":   { "value": "#1D4ED8", "bg": "#DBEAFE", "usage": "in transit (Primus Send)" },
+      "delivered": { "value": "#166534", "bg": "#DCFCE7", "usage": "paket diterima, order selesai" },
+      "paid":      { "value": "#166534", "bg": "#DCFCE7", "usage": "payment.status=paid (KPI O3)" },
+      "pending":   { "value": "#B45309", "bg": "#FEF3C7", "usage": "payment.status=pending" },
+      "cancelled": { "value": "#991B1B", "bg": "#FEE2E2", "usage": "order/payment dibatalkan" },
+      "refunded":  { "value": "#991B1B", "bg": "#FEE2E2", "usage": "refund (FR-025)" },
+      "success":   { "value": "#166534", "bg": "#DCFCE7", "usage": "toast sukses" },
+      "error":     { "value": "#991B1B", "bg": "#FEE2E2", "usage": "toast error, validasi" },
+      "warning":   { "value": "#B45309", "bg": "#FEF3C7", "usage": "stok rendah, SLA hampir lewat" },
+      "info":      { "value": "#1D4ED8", "bg": "#DBEAFE", "usage": "informasi netral" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans":  "'Inter', system-ui, -apple-system, sans-serif",
+      "mono":  "'JetBrains Mono', ui-monospace, monospace"
+    },
+    "scale": [
+      { "name": "display",  "size": "2rem",    "weight": 700, "lineHeight": 1.2,  "usage": "Hero, KPI besar" },
+      { "name": "h1",      "size": "1.5rem",  "weight": 700, "lineHeight": 1.3,  "usage": "Judul halaman" },
+      { "name": "h2",      "size": "1.25rem", "weight": 600, "lineHeight": 1.35, "usage": "Judul section" },
+      { "name": "h3",      "size": "1rem",    "weight": 600, "lineHeight": 1.4,  "usage": "Judul card / table" },
+      { "name": "body",    "size": "0.875rem","weight": 400, "lineHeight": 1.5,  "usage": "Teks utama" },
+      { "name": "small",   "size": "0.75rem", "weight": 400, "lineHeight": 1.4,  "usage": "Meta, caption, badge" }
+    ]
+  },
+  "spacing": {
+    "unit": "4px",
+    "scale": { "1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "20px", "6": "24px", "8": "32px", "10": "40px", "12": "48px", "16": "64px" }
+  },
+  "radius": {
+    "sm": "6px", "md": "10px", "lg": "16px", "full": "9999px",
+    "usage": "sm=badge/input, md=card/button, lg=modal, full=avatar"
+  },
+  "shadow": {
+    "sm": "0 1px 2px rgba(15,36,71,0.08)",
+    "md": "0 4px 12px rgba(15,36,71,0.10)",
+    "lg": "0 12px 32px rgba(15,36,71,0.16)",
+    "usage": "sm=card, md=popover/hover, lg=modal/dropdown"
+  },
+  "icon": {
+    "style": "outline (lucide-react), stroke 1.5–2",
+    "size": { "sm": "16px", "md": "20px", "lg": "24px" },
+    "note": "Ikon + label, target touch >= 44px"
+  },
+  "layout": {
+    "grid": "12 kolom, gutter 24px",
+    "maxWidth": "1280px",
+    "breakpoints": { "sm": "640px", "md": "768px", "lg": "1024px", "xl": "1280px" },
+    "touchTarget": "44px"
+  },
+  "darkMode": {
+    "strategy": "class (data-theme), token berpasangan light/dark di atas",
+    "contrast": "WCAG AA: teks >= 4.5:1, UI >= 3:1, teks utama light #1E293B on #F8F9FB (13.9:1), dark #E2E8F0 on #0F1725 (13.4:1)"
+  },
+  "accessibility": {
+    "standard": "WCAG 2.1 AA",
+    "minContrastText": 4.5,
+    "minContrastUI": 3,
+    "focusRing": "2px solid var(--color-primary), offset 2px",
+    "touchTargetMin": "44px",
+    "reducedMotion": "hormati prefers-reduced-motion"
+  }
+}

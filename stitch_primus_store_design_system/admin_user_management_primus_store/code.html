@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pelanggan — Primus Store Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'destructive': '#991B1B',
+        'on-destructive': '#FFFFFF',
+        'badge-info-bg': '#DBEAFE',
+        'badge-info-text': '#1D4ED8',
+        'badge-warning-bg': '#FEF3C7',
+        'badge-warning-text': '#B45309',
+        'badge-success-bg': '#DCFCE7',
+        'badge-success-text': '#166534',
+        'badge-error-bg': '#FEE2E2',
+        'badge-error-text': '#991B1B',
+        'admin-bg': '#F8FAFC',
+        'admin-surface': '#F1F5F9',
+        'admin-border': '#E2E8F0',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F2447',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1E293B',
+        'light-surface': '#EEF2F8',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#DBE3EE',
+        'light-icon': '#94A3B8',
+        'dark-primary': '#C9660A',
+        'dark-on-primary': '#0F1725',
+        'dark-secondary': '#16325C',
+        'dark-on-secondary': '#E2E8F0',
+        'dark-background': '#0F1725',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#151E2E',
+        'dark-on-surface': '#E2E8F0',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#223047',
+        'dark-icon': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-mobile': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-price': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-shadow { box-shadow: 0 1px 2px rgba(15, 36, 71, 0.06); }
+    .drawer-shadow { box-shadow: -8px 0 24px rgba(15, 36, 71, 0.10); }
+    .modal-shadow { box-shadow: 0 12px 32px rgba(15, 36, 71, 0.16); }
+  </style>
+</head>
+<body class="bg-admin-bg text-light-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] w-full flex bg-admin-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navy Sidebar (260px) -->
+    <aside style="width: 260px;" class="shrink-0 min-h-[1024px] bg-light-secondary text-light-on-secondary flex flex-col border-r border-dark-border" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-lg py-md border-b border-dark-border flex items-center justify-between gap-xs">
+        <div class="flex items-center gap-xs">
+          <svg class="w-7 h-7 text-light-on-secondary shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="3" y="3" width="22" height="22" rx="4"></rect>
+            <line x1="10.5" y1="3" x2="10.5" y2="25"></line>
+            <line x1="17.5" y1="3" x2="17.5" y2="25"></line>
+            <line x1="3" y1="10.5" x2="25" y2="10.5"></line>
+            <line x1="3" y1="17.5" x2="25" y2="17.5"></line>
+            <circle cx="21" cy="7" r="2" fill="#B45309" stroke="none"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="h3" class="font-h3 text-h3 text-light-on-secondary tracking-tight">Primus Store</span>
+            <span data-design-text-token="small" class="font-small text-small text-dark-on-surface-muted">Admin Panel</span>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Admin" class="flex-1 py-md flex flex-col gap-1">
+        <a href="#dashboard" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body" class="font-body text-body">Dashboard</span>
+        </a>
+
+        <a href="#produk" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">extension</span>
+          <span data-design-text-token="body" class="font-body text-body">Produk</span>
+        </a>
+
+        <a href="#kategori" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">category</span>
+          <span data-design-text-token="body" class="font-body text-body">Kategori</span>
+        </a>
+
+        <a href="#order" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="body" class="font-body text-body">Order</span>
+        </a>
+
+        <!-- Active: User / Pelanggan -->
+        <a href="#user" class="relative min-h-[44px] px-lg flex items-center gap-sm bg-dark-secondary text-light-on-secondary font-semibold transition-colors duration-state-change">
+          <span class="absolute left-0 top-0 bottom-0 w-1 bg-light-primary" aria-hidden="true"></span>
+          <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">group</span>
+          <span class="font-body text-body font-semibold">User</span>
+          <span class="ml-auto w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+        </a>
+
+        <a href="#voucher" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">confirmation_number</span>
+          <span data-design-text-token="body" class="font-body text-body">Voucher</span>
+        </a>
+
+        <a href="#laporan" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="body" class="font-body text-body">Laporan Penjualan</span>
+        </a>
+
+        <a href="#pengaturan" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+          <span data-design-text-token="body" class="font-body text-body">Pengaturan</span>
+        </a>
+
+        <a href="#audit-log" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+          <span data-design-text-token="body" class="font-body text-body">Audit Log</span>
+        </a>
+      </nav>
+
+      <div class="px-lg py-md border-t border-dark-border flex items-center gap-xs">
+        <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted shrink-0" aria-hidden="true">shield_person</span>
+        <span data-design-text-token="small" class="font-small text-small text-dark-on-surface-muted">1 Super-Admin Aktif</span>
+      </div>
+    </aside>
+
+    <!-- Main Content + Right Slide-Over -->
+    <div class="flex-1 min-w-0 flex relative">
+
+      <!-- Left Workspace -->
+      <div class="flex-1 min-w-0 flex flex-col">
+
+        <!-- Top Bar -->
+        <header class="bg-white border-b border-admin-border px-lg py-sm flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <h1 data-design-text-token="h1" class="font-h1 text-h1 text-light-secondary">Pelanggan</h1>
+            <span class="px-xs py-0.5 rounded-sm bg-admin-surface text-light-secondary font-mono text-small font-semibold tabular-nums">342 akun</span>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary inline-flex items-center gap-xs hover:bg-admin-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span class="font-body text-body font-semibold">Notifikasi</span>
+              <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+            </button>
+
+            <div class="flex items-center gap-xs pl-xs border-l border-admin-border">
+              <div class="w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center font-mono text-mono-code font-semibold shrink-0" aria-hidden="true">
+                RA
+              </div>
+              <div class="flex flex-col">
+                <span class="font-body text-body font-semibold text-light-secondary">Raka Pratama</span>
+                <span data-design-text-token="small" class="font-small text-small text-light-on-surface-muted">Super-Admin</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="p-lg flex flex-col gap-md">
+
+          <!-- Super-Admin Info Note + Account Settings Card -->
+          <div class="grid grid-cols-12 gap-md items-stretch">
+            <div class="col-span-7 bg-badge-info-bg border border-light-border rounded-md px-md py-sm flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-badge-info-text shrink-0" aria-hidden="true">info</span>
+              <div class="flex flex-col">
+                <span class="font-body text-body font-semibold text-badge-info-text">Hanya 1 super-admin pada versi ini</span>
+                <span class="font-small text-small text-light-secondary">Daftar di bawah bersifat baca-saja untuk akun pelanggan terdaftar.</span>
+              </div>
+            </div>
+
+            <div class="col-span-5 bg-white border border-admin-border rounded-md px-md py-sm card-shadow flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary shrink-0" aria-hidden="true">admin_panel_settings</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-body text-body font-semibold text-light-secondary truncate">Pengaturan Akun Admin</span>
+                  <span class="font-small text-small text-light-on-surface-muted truncate">raka@primusstore.id</span>
+                </div>
+              </div>
+              <button type="button" class="min-h-[44px] px-sm rounded-md border border-light-secondary bg-white text-light-secondary font-body text-small font-semibold whitespace-nowrap hover:bg-admin-surface shrink-0">
+                Ganti Kata Sandi
+              </button>
+            </div>
+          </div>
+
+          <!-- Search & Filters Toolbar -->
+          <section aria-label="Filter Pelanggan" class="bg-white border border-admin-border rounded-md p-sm card-shadow flex flex-wrap items-center gap-sm">
+            <label class="relative flex-1 min-w-[220px]">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input type="search" placeholder="Cari nama atau email pelanggan..." class="h-[44px] w-full pl-9 pr-sm rounded-sm border border-admin-border bg-white font-body text-body text-light-on-background placeholder:text-light-on-surface-muted focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+            </label>
+
+            <label class="flex items-center gap-xs">
+              <span class="font-small text-small font-semibold text-light-on-surface-muted">Status akun:</span>
+              <select class="h-[44px] px-sm rounded-sm border border-admin-border bg-white font-body text-body text-light-secondary focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+                <option selected>Semua Status</option>
+                <option>Aktif</option>
+                <option>Diblokir</option>
+              </select>
+            </label>
+
+            <label class="flex items-center gap-xs">
+              <span class="font-small text-small font-semibold text-light-on-surface-muted">Punya order:</span>
+              <select class="h-[44px] px-sm rounded-sm border border-admin-border bg-white font-body text-body text-light-secondary focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+                <option selected>Semua</option>
+                <option>Pernah order</option>
+                <option>Belum order</option>
+              </select>
+            </label>
+          </section>
+
+          <!-- Customer Table -->
+          <section class="bg-white border border-admin-border rounded-md card-shadow overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-admin-surface border-b border-admin-border">
+                    <th class="px-md py-sm font-small text-small font-semibold text-light-secondary">Pelanggan</th>
+                    <th class="px-sm py-sm font-small text-small font-semibold text-light-secondary">Telepon</th>
+                    <th class="px-sm py-sm font-small text-small font-semibold text-light-secondary">Daftar</th>
+                    <th class="px-sm py-sm font-small text-small font-semibold text-light-secondary text-right">Order</th>
+                    <th class="px-sm py-sm font-small text-small font-semibold text-light-secondary text-right">Total Belanja</th>
+                    <th class="px-sm py-sm font-small text-small font-semibold text-light-secondary">Status</th>
+                    <th class="px-md py-sm font-small text-small font-semibold text-light-secondary text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-admin-border">
+                  <!-- Row 1: Selected -->
+                  <tr class="bg-light-surface/70 border-l-4 border-l-light-primary">
+                    <td class="px-md py-sm">
+                      <div class="flex items-center gap-sm">
+                        <span class="w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center font-mono text-small font-semibold shrink-0" aria-hidden="true">BS</span>
+                        <div class="min-w-0">
+                          <p class="font-body text-body font-semibold text-light-secondary truncate">Budi Santoso</p>
+                          <p class="font-small text-small text-light-on-surface-muted truncate">budi.santoso@gmail.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-sm py-sm font-mono text-small text-light-secondary tabular-nums whitespace-nowrap">+62 812-3456-7890</td>
+                    <td class="px-sm py-sm font-small text-small text-light-on-surface-muted whitespace-nowrap">12 Jan 2026</td>
+                    <td class="px-sm py-sm font-mono text-small font-semibold text-light-secondary text-right tabular-nums">5</td>
+                    <td class="px-sm py-sm font-mono text-small font-bold text-light-secondary text-right tabular-nums whitespace-nowrap">Rp1.145.000</td>
+                    <td class="px-sm py-sm">
+                      <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Aktif</span>
+                    </td>
+                    <td class="px-md py-sm text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" class="min-h-[36px] px-xs rounded-sm border border-light-primary bg-white text-light-primary font-small text-small font-semibold">Lihat</button>
+                        <button type="button" onclick="openBlockModal(&#39;Budi Santoso&#39;)" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-destructive font-small text-small font-semibold">Blokir</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2 -->
+                  <tr class="hover:bg-admin-bg">
+                    <td class="px-md py-sm">
+                      <div class="flex items-center gap-sm">
+                        <span class="w-9 h-9 rounded-full bg-admin-surface text-light-secondary border border-admin-border flex items-center justify-center font-mono text-small font-semibold shrink-0" aria-hidden="true">SL</span>
+                        <div class="min-w-0">
+                          <p class="font-body text-body font-semibold text-light-secondary truncate">Siti Lestari</p>
+                          <p class="font-small text-small text-light-on-surface-muted truncate">siti.lestari@yahoo.co.id</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-sm py-sm font-mono text-small text-light-secondary tabular-nums whitespace-nowrap">+62 813-9876-5432</td>
+                    <td class="px-sm py-sm font-small text-small text-light-on-surface-muted whitespace-nowrap">03 Mar 2026</td>
+                    <td class="px-sm py-sm font-mono text-small font-semibold text-light-secondary text-right tabular-nums">3</td>
+                    <td class="px-sm py-sm font-mono text-small font-bold text-light-secondary text-right tabular-nums whitespace-nowrap">Rp640.000</td>
+                    <td class="px-sm py-sm">
+                      <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Aktif</span>
+                    </td>
+                    <td class="px-md py-sm text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Lihat</button>
+                        <button type="button" onclick="openBlockModal(&#39;Siti Lestari&#39;)" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-destructive font-small text-small font-semibold">Blokir</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3 -->
+                  <tr class="hover:bg-admin-bg">
+                    <td class="px-md py-sm">
+                      <div class="flex items-center gap-sm">
+                        <span class="w-9 h-9 rounded-full bg-admin-surface text-light-secondary border border-admin-border flex items-center justify-center font-mono text-small font-semibold shrink-0" aria-hidden="true">DW</span>
+                        <div class="min-w-0">
+                          <p class="font-body text-body font-semibold text-light-secondary truncate">Dimas Wijaya</p>
+                          <p class="font-small text-small text-light-on-surface-muted truncate">dimas.w@outlook.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-sm py-sm font-mono text-small text-light-secondary tabular-nums whitespace-nowrap">+62 857-1122-3344</td>
+                    <td class="px-sm py-sm font-small text-small text-light-on-surface-muted whitespace-nowrap">19 Mei 2026</td>
+                    <td class="px-sm py-sm font-mono text-small font-semibold text-light-secondary text-right tabular-nums">0</td>
+                    <td class="px-sm py-sm font-mono text-small font-bold text-light-secondary text-right tabular-nums whitespace-nowrap">Rp0</td>
+                    <td class="px-sm py-sm">
+                      <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Aktif</span>
+                    </td>
+                    <td class="px-md py-sm text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Lihat</button>
+                        <button type="button" onclick="openBlockModal(&#39;Dimas Wijaya&#39;)" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-destructive font-small text-small font-semibold">Blokir</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4: Blocked -->
+                  <tr class="hover:bg-admin-bg">
+                    <td class="px-md py-sm">
+                      <div class="flex items-center gap-sm">
+                        <span class="w-9 h-9 rounded-full bg-badge-error-bg text-badge-error-text flex items-center justify-center font-mono text-small font-semibold shrink-0" aria-hidden="true">AR</span>
+                        <div class="min-w-0">
+                          <p class="font-body text-body font-semibold text-light-secondary truncate">Agus Ramadhan</p>
+                          <p class="font-small text-small text-light-on-surface-muted truncate">agus.ramadhan99@gmail.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-sm py-sm font-mono text-small text-light-secondary tabular-nums whitespace-nowrap">+62 878-5566-7788</td>
+                    <td class="px-sm py-sm font-small text-small text-light-on-surface-muted whitespace-nowrap">27 Jul 2026</td>
+                    <td class="px-sm py-sm font-mono text-small font-semibold text-light-secondary text-right tabular-nums">2</td>
+                    <td class="px-sm py-sm font-mono text-small font-bold text-light-secondary text-right tabular-nums whitespace-nowrap">Rp320.000</td>
+                    <td class="px-sm py-sm">
+                      <span class="px-xs py-0.5 rounded-sm bg-badge-error-bg text-badge-error-text font-small text-small font-semibold">Diblokir</span>
+                    </td>
+                    <td class="px-md py-sm text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Lihat</button>
+                        <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Pulihkan</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5 -->
+                  <tr class="hover:bg-admin-bg">
+                    <td class="px-md py-sm">
+                      <div class="flex items-center gap-sm">
+                        <span class="w-9 h-9 rounded-full bg-admin-surface text-light-secondary border border-admin-border flex items-center justify-center font-mono text-small font-semibold shrink-0" aria-hidden="true">NK</span>
+                        <div class="min-w-0">
+                          <p class="font-body text-body font-semibold text-light-secondary truncate">Nadia Kusuma</p>
+                          <p class="font-small text-small text-light-on-surface-muted truncate">nadia.kusuma@icloud.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-sm py-sm font-mono text-small text-light-secondary tabular-nums whitespace-nowrap">+62 821-4455-6677</td>
+                    <td class="px-sm py-sm font-small text-small text-light-on-surface-muted whitespace-nowrap">08 Sep 2026</td>
+                    <td class="px-sm py-sm font-mono text-small font-semibold text-light-secondary text-right tabular-nums">8</td>
+                    <td class="px-sm py-sm font-mono text-small font-bold text-light-secondary text-right tabular-nums whitespace-nowrap">Rp2.480.000</td>
+                    <td class="px-sm py-sm">
+                      <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Aktif</span>
+                    </td>
+                    <td class="px-md py-sm text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Lihat</button>
+                        <button type="button" onclick="openBlockModal(&#39;Nadia Kusuma&#39;)" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-destructive font-small text-small font-semibold">Blokir</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Table Footer Pagination -->
+            <footer class="px-md py-sm bg-admin-bg border-t border-admin-border flex items-center justify-between">
+              <span class="font-small text-small text-light-on-surface-muted">Menampilkan 1–5 dari 342 pelanggan</span>
+              <div class="flex items-center gap-xs">
+                <button type="button" class="min-h-[36px] px-sm rounded-sm border border-admin-border bg-white text-light-on-surface-muted font-small text-small font-semibold">Sebelumnya</button>
+                <span class="px-sm font-mono text-small font-semibold text-light-secondary">1 / 69</span>
+                <button type="button" class="min-h-[36px] px-sm rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Berikutnya</button>
+              </div>
+            </footer>
+          </section>
+        </main>
+      </div>
+
+      <!-- Right Slide-Over Panel (480px) -->
+      <aside style="width: 480px;" aria-label="Detail Pelanggan" class="shrink-0 min-h-[1024px] bg-white border-l border-admin-border drawer-shadow flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Slide-Over Header -->
+        <header class="px-lg py-md border-b border-admin-border flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="w-11 h-11 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center font-mono text-body font-bold shrink-0" aria-hidden="true">BS</span>
+            <div>
+              <div class="flex items-center gap-xs">
+                <h2 data-design-text-token="h2" class="font-h2 text-h2 text-light-secondary">Budi Santoso</h2>
+                <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Aktif</span>
+              </div>
+              <p class="font-small text-small text-light-on-surface-muted">budi.santoso@gmail.com · <span class="font-mono">+62 812-3456-7890</span></p>
+            </div>
+          </div>
+
+          <button type="button" aria-label="Tutup panel" class="min-w-[44px] min-h-[44px] rounded-md text-light-on-surface-muted inline-flex items-center justify-center hover:bg-admin-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Slide-Over Body -->
+        <div class="flex-1 p-lg flex flex-col gap-lg overflow-y-auto">
+
+          <!-- Profile Summary KPIs -->
+          <div class="grid grid-cols-3 gap-sm">
+            <div class="p-sm rounded-md bg-admin-bg border border-admin-border">
+              <span class="font-small text-small text-light-on-surface-muted">Total Order</span>
+              <p class="font-mono text-h3 font-bold text-light-secondary tabular-nums">5</p>
+            </div>
+            <div class="p-sm rounded-md bg-admin-bg border border-admin-border">
+              <span class="font-small text-small text-light-on-surface-muted">Total Belanja</span>
+              <p class="font-mono text-h3 font-bold text-light-secondary tabular-nums">Rp1.145.000</p>
+            </div>
+            <div class="p-sm rounded-md bg-admin-bg border border-admin-border">
+              <span class="font-small text-small text-light-on-surface-muted">Terdaftar</span>
+              <p class="font-mono text-small font-semibold text-light-secondary tabular-nums mt-1">12 Jan 2026</p>
+            </div>
+          </div>
+
+          <!-- Address List (Read-only, Zona Badges) -->
+          <section class="flex flex-col gap-xs">
+            <h3 data-design-text-token="h3" class="font-h3 text-h3 text-light-secondary">Daftar Alamat (Baca-saja)</h3>
+
+            <div class="p-sm rounded-md border border-admin-border bg-white flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-body text-body font-semibold text-light-secondary">Rumah Utama</span>
+                <span class="px-xs py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text font-small text-small font-semibold">Zona 1 · Jabodetabek</span>
+              </div>
+              <p class="font-small text-small text-light-on-background">Jl. Kemang Raya No. 42, Mampang Prapatan, Jakarta Selatan 12730</p>
+            </div>
+
+            <div class="p-sm rounded-md border border-admin-border bg-white flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-body text-body font-semibold text-light-secondary">Kantor</span>
+                <span class="px-xs py-0.5 rounded-sm bg-admin-surface text-light-secondary font-small text-small font-semibold">Zona 2 · Bandung</span>
+              </div>
+              <p class="font-small text-small text-light-on-background">Jl. Dago No. 118, Coblong, Kota Bandung 40135</p>
+            </div>
+          </section>
+
+          <!-- Order History Mini-Table -->
+          <section class="flex flex-col gap-xs">
+            <h3 data-design-text-token="h3" class="font-h3 text-h3 text-light-secondary">Riwayat Order</h3>
+            <div class="border border-admin-border rounded-md overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-admin-surface border-b border-admin-border">
+                    <th class="px-sm py-xs font-small text-small font-semibold text-light-secondary">No. Order</th>
+                    <th class="px-sm py-xs font-small text-small font-semibold text-light-secondary">Status</th>
+                    <th class="px-sm py-xs font-small text-small font-semibold text-light-secondary text-right">Total</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-admin-border">
+                  <tr>
+                    <td class="px-sm py-xs font-mono text-small font-semibold text-light-primary">#PRM-20261216-0042</td>
+                    <td class="px-sm py-xs"><span class="px-xs py-0.5 rounded-sm bg-badge-warning-bg text-badge-warning-text font-small text-small font-semibold">Diproses</span></td>
+                    <td class="px-sm py-xs font-mono text-small text-light-secondary text-right tabular-nums">Rp295.000</td>
+                  </tr>
+                  <tr>
+                    <td class="px-sm py-xs font-mono text-small font-semibold text-light-secondary">#PRM-20261128-0019</td>
+                    <td class="px-sm py-xs"><span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Diterima</span></td>
+                    <td class="px-sm py-xs font-mono text-small text-light-secondary text-right tabular-nums">Rp480.000</td>
+                  </tr>
+                  <tr>
+                    <td class="px-sm py-xs font-mono text-small font-semibold text-light-secondary">#PRM-20261014-0008</td>
+                    <td class="px-sm py-xs"><span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Diterima</span></td>
+                    <td class="px-sm py-xs font-mono text-small text-light-secondary text-right tabular-nums">Rp370.000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Open CS Tickets -->
+          <section class="flex flex-col gap-xs">
+            <h3 data-design-text-token="h3" class="font-h3 text-h3 text-light-secondary">Tiket CS Terbuka</h3>
+            <div class="p-sm rounded-md border border-admin-border bg-admin-bg flex items-center justify-between gap-sm">
+              <div class="min-w-0">
+                <p class="font-mono text-small font-semibold text-light-secondary">#CS-2026-0118</p>
+                <p class="font-small text-small text-light-on-surface-muted truncate">Pertanyaan pelumas speedcube untuk anak 8 tahun</p>
+              </div>
+              <span class="px-xs py-0.5 rounded-sm bg-badge-warning-bg text-badge-warning-text font-small text-small font-semibold shrink-0">Terbuka</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Slide-Over Footer -->
+        <footer class="px-lg py-md border-t border-admin-border bg-admin-bg flex items-center justify-between gap-sm">
+          <span class="font-small text-small text-light-on-surface-muted">Aksi moderasi akun</span>
+          <button type="button" onclick="openBlockModal(&#39;Budi Santoso&#39;)" class="min-h-[44px] px-md rounded-md border border-destructive bg-white text-destructive font-body text-body font-semibold inline-flex items-center gap-xs hover:bg-badge-error-bg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">block</span>
+            <span>Blokir Akun</span>
+          </button>
+        </footer>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Confirmation Modal: Blokir Akun -->
+  <div id="block-modal" class="hidden fixed inset-0 z-50 bg-light-secondary/40 flex items-center justify-center p-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="block-modal-title" class="w-full max-w-md bg-white border border-admin-border rounded-lg p-lg modal-shadow flex flex-col gap-md">
+      <div class="flex items-start gap-sm">
+        <span class="w-10 h-10 rounded-md bg-badge-error-bg text-destructive flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">block</span>
+        </span>
+        <div>
+          <h3 id="block-modal-title" class="font-h3 text-h3 text-light-secondary">Blokir akun <span id="block-target-name">Budi Santoso</span>?</h3>
+          <p class="font-small text-small text-light-on-surface-muted mt-1">Pelanggan tidak akan bisa login atau membuat order baru sampai akun dipulihkan.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-sm pt-xs">
+        <button type="button" onclick="closeBlockModal()" class="min-h-[44px] px-md rounded-md border border-admin-border bg-white text-light-secondary font-body text-body font-semibold">Batal</button>
+        <button type="button" onclick="closeBlockModal()" class="min-h-[44px] px-md rounded-md bg-destructive text-on-destructive font-body text-body font-semibold">Ya, Blokir Akun</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openBlockModal(name) {
+      document.getElementById('block-target-name').textContent = name;
+      document.getElementById('block-modal').classList.remove('hidden');
+    }
+    function closeBlockModal() {
+      document.getElementById('block-modal').classList.add('hidden');
+    }
+  </script>
+
+
+
+</body></html>

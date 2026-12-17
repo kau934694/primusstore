@@ -1,0 +1,20 @@
+{
+  "name": "primus-shared",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kontrak & tipe bersama untuk Primus Store monorepo (user-app, admin-app, rust-service). Satu sumber tipe & status (R3).",
+  "type": "module",
+  "main": "index.ts",
+  "types": "index.ts",
+  "files": [
+    "api-types.ts",
+    "status.ts",
+    "rust-contract/"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

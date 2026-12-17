@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ubah Produk (Mobile) — Primus Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'destructive': '#991B1B',
+        'on-destructive': '#FFFFFF',
+        'badge-info-bg': '#DBEAFE',
+        'badge-info-text': '#1D4ED8',
+        'badge-warning-bg': '#FEF3C7',
+        'badge-warning-text': '#B45309',
+        'badge-success-bg': '#DCFCE7',
+        'badge-success-text': '#166534',
+        'badge-error-bg': '#FEE2E2',
+        'badge-error-text': '#991B1B',
+        'admin-bg': '#F8FAFC',
+        'admin-surface': '#F1F5F9',
+        'admin-border': '#E2E8F0',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F2447',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1E293B',
+        'light-surface': '#EEF2F8',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#DBE3EE',
+        'light-icon': '#94A3B8',
+        'dark-primary': '#C9660A',
+        'dark-on-primary': '#0F1725',
+        'dark-secondary': '#16325C',
+        'dark-on-secondary': '#E2E8F0',
+        'dark-background': '#0F1725',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#151E2E',
+        'dark-on-surface': '#E2E8F0',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#223047',
+        'dark-icon': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-mobile': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-price': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-shadow { box-shadow: 0 1px 2px rgba(15, 36, 71, 0.06); }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-admin-bg text-light-on-background font-body antialiased">
+
+  <div class="min-h-[884px] w-full flex flex-col bg-admin-bg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Contextual Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-secondary text-light-on-secondary border-b border-dark-border px-md py-xs flex items-center justify-between gap-xs">
+      <div class="flex items-center gap-xs">
+        <a href="#produk" aria-label="Kembali ke daftar produk" class="min-w-[44px] min-h-[44px] rounded-md text-light-on-secondary inline-flex items-center justify-center hover:bg-dark-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="h3" class="font-h3 text-h3 text-light-on-secondary">Ubah Produk</h1>
+          <span class="font-small text-small text-dark-on-surface-muted">Speedcube 3x3 Magnetik</span>
+        </div>
+      </div>
+
+      <span class="px-xs py-1 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold shrink-0">
+        Aktif
+      </span>
+    </header>
+
+    <!-- Single-Column Accordion Sections -->
+    <main class="w-full p-md pb-2xl flex flex-col gap-sm">
+
+      <!-- Accordion 1: Informasi -->
+      <details open class="bg-white border border-admin-border rounded-md card-shadow overflow-hidden">
+        <summary class="min-h-[48px] px-md py-sm flex items-center justify-between cursor-pointer list-none bg-white border-b border-admin-border">
+          <div class="flex items-center gap-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <span data-design-text-token="h3" class="font-h3 text-h3 text-light-secondary">Informasi</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted" aria-hidden="true">expand_more</span>
+        </summary>
+
+        <div class="p-md flex flex-col gap-md">
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-body font-semibold text-light-secondary">Nama Produk <span class="text-destructive">*</span></span>
+            <input type="text" value="Speedcube 3x3 Magnetik" class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white text-body-mobile text-light-on-background focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-body font-semibold text-light-secondary">Deskripsi</span>
+            <textarea rows="3" class="w-full p-sm rounded-sm border border-admin-border bg-white text-body-mobile text-light-on-background focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">Kubus kecepatan 3x3 dengan 48 magnet neodymium terkalibrasi untuk anak usia 6–12 tahun dan kolektor.</textarea>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-body font-semibold text-light-secondary">Kategori <span class="text-destructive">*</span></span>
+            <select class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white font-body text-body-mobile text-light-on-background focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+              <option selected>Speedcube › 3x3 Magnetik</option>
+              <option>Kayu Burr › Kubus</option>
+              <option>Gear Puzzle › 3x3</option>
+            </select>
+          </label>
+
+          <div class="grid grid-cols-2 gap-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-body font-semibold text-light-secondary">Berat (g) <span class="text-destructive">*</span></span>
+              <input type="number" value="0" aria-invalid="true" aria-describedby="err-berat-mobile" class="h-[44px] w-full px-sm rounded-sm border border-destructive bg-white font-mono text-mono-code text-light-on-background tabular-nums focus:outline-none focus:ring-2 focus:ring-destructive/30">
+              <span id="err-berat-mobile" role="alert" class="font-small text-small text-destructive">Minimal 10 g</span>
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-body font-semibold text-light-secondary">Harga dasar <span class="text-destructive">*</span></span>
+              <input type="text" value="Rp149.000" class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white font-mono text-mono-code text-light-secondary tabular-nums focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <!-- Accordion 2: Gambar -->
+      <details open class="bg-white border border-admin-border rounded-md card-shadow overflow-hidden">
+        <summary class="min-h-[48px] px-md py-sm flex items-center justify-between cursor-pointer list-none bg-white border-b border-admin-border">
+          <div class="flex items-center gap-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="h3" class="font-h3 text-h3 text-light-secondary">Gambar (2)</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted" aria-hidden="true">expand_more</span>
+        </summary>
+
+        <div class="p-md flex flex-col gap-sm">
+          <div class="border border-dashed border-light-primary/60 bg-admin-bg rounded-md p-md flex flex-col items-center justify-center text-center gap-1">
+            <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">cloud_upload</span>
+            <span class="font-body text-body font-semibold text-light-secondary">Unggah Gambar</span>
+            <span class="font-small text-small text-light-on-surface-muted">Minimal 1 gambar wajib</span>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <div class="relative w-20 h-20 rounded-sm border-2 border-light-primary bg-light-surface flex items-center justify-center">
+              <svg class="w-10 h-10 text-light-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect><line x1="9.3" y1="4" x2="9.3" y2="20"></line><line x1="14.7" y1="4" x2="14.7" y2="20"></line><line x1="4" y1="9.3" x2="20" y2="9.3"></line><line x1="4" y1="14.7" x2="20" y2="14.7"></line>
+              </svg>
+              <span class="absolute top-1 left-1 px-1 py-0.5 rounded-sm bg-white border border-light-primary text-light-primary font-small text-small font-semibold">Utama</span>
+            </div>
+            <div class="w-20 h-20 rounded-sm border border-admin-border bg-light-surface flex items-center justify-center">
+              <svg class="w-10 h-10 text-light-on-surface-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Accordion 3: Varian (Cards with their own fields) -->
+      <details open class="bg-white border border-admin-border rounded-md card-shadow overflow-hidden">
+        <summary class="min-h-[48px] px-md py-sm flex items-center justify-between cursor-pointer list-none bg-white border-b border-admin-border">
+          <div class="flex items-center gap-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="h3" class="font-h3 text-h3 text-light-secondary">Varian (2)</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted" aria-hidden="true">expand_more</span>
+        </summary>
+
+        <div class="p-md flex flex-col gap-sm">
+          <!-- Variant Card 1 -->
+          <div class="border border-admin-border bg-admin-bg rounded-md p-sm flex flex-col gap-sm">
+            <div class="flex items-center justify-between pb-xs border-b border-admin-border">
+              <span class="font-mono text-mono-code font-semibold text-light-secondary">PRM-SPD-301</span>
+              <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Aktif</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-xs">
+              <label class="flex flex-col gap-1">
+                <span class="font-small text-small font-semibold text-light-on-surface-muted">Level</span>
+                <input type="text" value="Standar" class="h-[44px] px-xs rounded-sm border border-admin-border bg-white text-body-mobile">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-small text-small font-semibold text-light-on-surface-muted">Bahan</span>
+                <input type="text" value="ABS Matte" class="h-[44px] px-xs rounded-sm border border-admin-border bg-white text-body-mobile">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-small text-small font-semibold text-light-on-surface-muted">Harga (Rp)</span>
+                <input type="text" value="Rp149.000" class="h-[44px] px-xs rounded-sm border border-admin-border bg-white font-mono text-mono-code tabular-nums">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-small text-small font-semibold text-light-on-surface-muted">Stok</span>
+                <input type="number" value="28" class="h-[44px] px-xs rounded-sm border border-admin-border bg-white font-mono text-mono-code tabular-nums">
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between pt-xs border-t border-admin-border">
+              <span class="font-small text-small text-light-on-surface-muted">SKU sudah pernah diorder</span>
+              <button type="button" disabled class="min-h-[44px] px-sm rounded-md border border-admin-border bg-admin-surface text-light-icon font-small text-small font-semibold cursor-not-allowed">
+                Hapus
+              </button>
+            </div>
+          </div>
+
+          <!-- Variant Card 2 -->
+          <div class="border border-admin-border bg-admin-bg rounded-md p-sm flex flex-col gap-sm">
+            <div class="flex items-center justify-between pb-xs border-b border-admin-border">
+              <span class="font-mono text-mono-code font-semibold text-light-secondary">PRM-SPD-302</span>
+              <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Aktif</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-xs">
+              <label class="flex flex-col gap-1">
+                <span class="font-small text-small font-semibold text-light-on-surface-muted">Level</span>
+                <input type="text" value="Kompetisi" class="h-[44px] px-xs rounded-sm border border-admin-border bg-white text-body-mobile">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-small text-small font-semibold text-light-on-surface-muted">Bahan</span>
+                <input type="text" value="UV Coated" class="h-[44px] px-xs rounded-sm border border-admin-border bg-white text-body-mobile">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-small text-small font-semibold text-light-on-surface-muted">Harga (Rp)</span>
+                <input type="text" value="Rp219.000" class="h-[44px] px-xs rounded-sm border border-admin-border bg-white font-mono text-mono-code tabular-nums">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-small text-small font-semibold text-light-on-surface-muted">Stok</span>
+                <input type="number" value="14" class="h-[44px] px-xs rounded-sm border border-admin-border bg-white font-mono text-mono-code tabular-nums">
+              </label>
+            </div>
+          </div>
+
+          <button type="button" class="w-full min-h-[44px] rounded-md border border-light-primary bg-white text-light-primary inline-flex items-center justify-center gap-xs font-body text-body font-semibold hover:bg-light-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>+ Tambah Varian</span>
+          </button>
+        </div>
+      </details>
+
+      <!-- Accordion 4: Status -->
+      <details class="bg-white border border-admin-border rounded-md card-shadow overflow-hidden">
+        <summary class="min-h-[48px] px-md py-sm flex items-center justify-between cursor-pointer list-none bg-white">
+          <div class="flex items-center gap-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="h3" class="font-h3 text-h3 text-light-secondary">Status &amp; Riwayat</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted" aria-hidden="true">expand_more</span>
+        </summary>
+
+        <div class="p-md border-t border-admin-border flex flex-col gap-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-body font-semibold text-light-secondary">Visibilitas</span>
+            <select class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white font-body text-body-mobile text-light-on-background">
+              <option selected>Tampil di Katalog Publik</option>
+              <option>Tersembunyi</option>
+            </select>
+          </label>
+          <p class="font-small text-small text-light-on-surface-muted">Harga diubah · admin · 2 jam lalu</p>
+        </div>
+      </details>
+
+    </main>
+
+    <!-- Sticky Bottom Bar with Batal & Simpan -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-admin-border px-md py-sm flex items-center gap-sm">
+      <button type="button" class="flex-1 min-h-[44px] rounded-md border border-light-secondary bg-white text-light-secondary font-body text-body font-semibold hover:bg-admin-surface">
+        Batal
+      </button>
+      <button type="button" class="flex-1 min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-body text-body font-semibold hover:opacity-90">
+        Simpan
+      </button>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

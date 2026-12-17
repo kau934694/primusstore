@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primus Store — Checkout (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'destructive': '#991B1B',
+        'on-destructive': '#FFFFFF',
+        'badge-info-bg': '#DBEAFE',
+        'badge-info-text': '#1D4ED8',
+        'badge-warning-bg': '#FEF3C7',
+        'badge-warning-text': '#B45309',
+        'badge-success-bg': '#DCFCE7',
+        'badge-success-text': '#166534',
+        'badge-error-bg': '#FEE2E2',
+        'badge-error-text': '#991B1B',
+        'admin-bg': '#F8FAFC',
+        'admin-surface': '#F1F5F9',
+        'admin-border': '#E2E8F0',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F2447',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1E293B',
+        'light-surface': '#EEF2F8',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#DBE3EE',
+        'light-icon': '#94A3B8',
+        'dark-primary': '#C9660A',
+        'dark-on-primary': '#0F1725',
+        'dark-secondary': '#16325C',
+        'dark-on-secondary': '#E2E8F0',
+        'dark-background': '#0F1725',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#151E2E',
+        'dark-on-surface': '#E2E8F0',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#223047',
+        'dark-icon': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-mobile': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-price': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .card-shadow { box-shadow: 0 1px 2px rgba(15, 36, 71, 0.06); }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-secondary text-light-on-secondary border-b border-dark-border">
+      <div class="px-sm py-xs flex items-center justify-between gap-sm">
+        <a href="#keranjang" aria-label="Kembali ke Keranjang" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-md text-light-on-secondary hover:bg-dark-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <h1 class="font-h2 text-h2 text-light-on-secondary flex-1">Checkout</h1>
+
+        <div class="inline-flex items-center gap-1 text-small text-light-on-secondary">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">lock</span>
+          <span>Aman</span>
+        </div>
+      </div>
+
+      <!-- Compact 3-Step Indicator -->
+      <nav aria-label="Tahapan checkout" class="bg-light-background text-light-on-background px-md py-xs border-t border-light-border flex items-center justify-between gap-xs">
+        <div class="flex items-center gap-1.5">
+          <span class="w-6 h-6 rounded-sm bg-light-primary text-light-on-primary font-mono text-small font-bold inline-flex items-center justify-center">1</span>
+          <span class="text-small font-semibold text-light-secondary">Alamat</span>
+        </div>
+        <span class="flex-1 h-px bg-light-border" aria-hidden="true"></span>
+        <div class="flex items-center gap-1.5">
+          <span class="w-6 h-6 rounded-sm bg-light-surface border border-light-border text-light-on-surface-muted font-mono text-small font-semibold inline-flex items-center justify-center">2</span>
+          <span class="text-small font-medium text-light-on-surface-muted">Bayar</span>
+        </div>
+        <span class="flex-1 h-px bg-light-border" aria-hidden="true"></span>
+        <div class="flex items-center gap-1.5">
+          <span class="w-6 h-6 rounded-sm bg-light-surface border border-light-border text-light-on-surface-muted font-mono text-small font-semibold inline-flex items-center justify-center">3</span>
+          <span class="text-small font-medium text-light-on-surface-muted">Selesai</span>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 px-md py-md pb-36 flex flex-col gap-md">
+
+      <!-- 1. Collapsible Card: Alamat -->
+      <details open class="bg-light-surface border border-light-border rounded-md card-shadow">
+        <summary class="px-md py-sm min-h-[44px] flex items-center justify-between cursor-pointer list-none">
+          <div class="flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <h2 class="font-h3 text-h3 text-light-secondary">Alamat</h2>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">expand_more</span>
+        </summary>
+
+        <div class="px-md pb-md pt-xs border-t border-light-border flex flex-col gap-sm">
+          <label class="min-h-[44px] p-sm rounded-md bg-light-background border-2 border-light-primary flex items-start gap-sm cursor-pointer">
+            <input type="radio" name="alamat" checked class="mt-1 w-4 h-4 text-light-primary border-light-border focus:ring-light-primary">
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-xs">
+                <span class="font-body font-semibold text-body-mobile text-light-secondary">Raka Pratama</span>
+                <span class="px-xs py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text text-small font-semibold">Default</span>
+              </div>
+              <span class="font-mono text-small text-light-on-surface-muted tabular-nums">0812-3456-7890</span>
+              <p class="text-body text-light-on-surface">Jl. Melati No. 12, Semarang, Zona A</p>
+            </div>
+          </label>
+
+          <label class="min-h-[44px] p-sm rounded-md bg-light-background border border-light-border flex items-start gap-sm cursor-pointer">
+            <input type="radio" name="alamat" class="mt-1 w-4 h-4 text-light-primary border-light-border focus:ring-light-primary">
+            <div class="flex-1 flex flex-col gap-1">
+              <span class="font-body font-semibold text-body-mobile text-light-secondary">Raka Pratama (Kantor)</span>
+              <span class="font-mono text-small text-light-on-surface-muted tabular-nums">0812-3456-7890</span>
+              <p class="text-body text-light-on-surface-muted">Jl. Pemuda No. 88, Semarang, Zona A</p>
+            </div>
+          </label>
+
+          <button type="button" class="w-full min-h-[44px] px-sm rounded-md text-body-mobile font-semibold text-light-secondary hover:bg-light-border/40 text-left">
+            + Tambah alamat baru
+          </button>
+        </div>
+      </details>
+
+      <!-- 2. Collapsible Card: Pengiriman -->
+      <details open class="bg-light-surface border border-light-border rounded-md card-shadow">
+        <summary class="px-md py-sm min-h-[44px] flex items-center justify-between cursor-pointer list-none">
+          <div class="flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <h2 class="font-h3 text-h3 text-light-secondary">Pengiriman</h2>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">expand_more</span>
+        </summary>
+
+        <div class="px-md pb-md pt-xs border-t border-light-border">
+          <div class="p-sm rounded-md bg-light-background border-2 border-light-primary flex items-start justify-between gap-sm">
+            <div class="flex items-start gap-xs">
+              <span class="material-symbols-outlined text-[20px] text-light-primary mt-0.5" aria-hidden="true">local_shipping</span>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-xs">
+                  <span class="font-body font-semibold text-body-mobile text-light-secondary">Primus Send</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text text-small font-semibold">Zona A</span>
+                </div>
+                <p class="text-small text-light-on-surface-muted">Siap-pickup ≤ 15 mnt, tiba 1–2 hari</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-code font-semibold text-light-secondary tabular-nums shrink-0">Rp12.000</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3. Collapsible Card: Pembayaran -->
+      <details open class="bg-light-surface border border-light-border rounded-md card-shadow">
+        <summary class="px-md py-sm min-h-[44px] flex items-center justify-between cursor-pointer list-none">
+          <div class="flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <h2 class="font-h3 text-h3 text-light-secondary">Pembayaran</h2>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">expand_more</span>
+        </summary>
+
+        <div class="px-md pb-md pt-xs border-t border-light-border flex flex-col gap-sm">
+          <label class="min-h-[48px] p-sm rounded-md bg-light-background border-2 border-light-primary flex items-center gap-sm cursor-pointer">
+            <input type="radio" name="pembayaran" checked class="w-4 h-4 text-light-primary border-light-border focus:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">qr_code_2</span>
+            <div class="flex-1">
+              <span class="font-body font-semibold text-body-mobile text-light-secondary block">QRIS</span>
+              <span class="text-small text-light-on-surface-muted">Scan &amp; bayar instan</span>
+            </div>
+          </label>
+
+          <label class="min-h-[48px] p-sm rounded-md bg-light-background border border-light-border flex items-center gap-sm cursor-pointer">
+            <input type="radio" name="pembayaran" class="w-4 h-4 text-light-primary border-light-border focus:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px] text-light-secondary" aria-hidden="true">account_balance</span>
+            <div class="flex-1">
+              <span class="font-body font-semibold text-body-mobile text-light-secondary block">Transfer Bank</span>
+              <span class="text-small text-light-on-surface-muted">Verifikasi otomatis</span>
+            </div>
+          </label>
+
+          <div class="min-h-[48px] p-sm rounded-md bg-admin-surface border border-admin-border flex items-start gap-sm cursor-not-allowed">
+            <input type="radio" name="pembayaran" disabled class="mt-1 w-4 h-4 text-light-on-surface-muted border-admin-border cursor-not-allowed">
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-muted mt-0.5" aria-hidden="true">payments</span>
+            <div class="flex-1">
+              <span class="font-body font-semibold text-body-mobile text-light-on-surface-muted block">COD</span>
+              <span class="text-small text-destructive font-medium block">COD tidak tersedia di zona ini</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 4. Collapsible Card: Ringkasan -->
+      <details open class="bg-light-surface border border-light-border rounded-md card-shadow">
+        <summary class="px-md py-sm min-h-[44px] flex items-center justify-between cursor-pointer list-none">
+          <div class="flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <h2 class="font-h3 text-h3 text-light-secondary">Ringkasan</h2>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">expand_more</span>
+        </summary>
+
+        <div class="px-md pb-md pt-xs border-t border-light-border flex flex-col gap-sm">
+          <div class="flex items-center justify-between text-body">
+            <span class="text-light-on-surface-muted">Speedcube 3x3 Magnetik (×1)</span>
+            <span class="font-mono text-mono-code text-light-secondary tabular-nums">Rp149.000</span>
+          </div>
+          <div class="flex items-center justify-between text-body">
+            <span class="text-light-on-surface-muted">Burr Kayu Jati 6-Batang (×2)</span>
+            <span class="font-mono text-mono-code text-light-secondary tabular-nums">Rp149.000</span>
+          </div>
+          <div class="flex items-center justify-between text-body pt-xs border-t border-light-border">
+            <span class="text-light-on-surface-muted">Ongkir (Primus Send)</span>
+            <span class="font-mono text-mono-code text-light-secondary tabular-nums">Rp12.000</span>
+          </div>
+          <div class="flex items-center justify-between text-body">
+            <span class="text-light-on-surface-muted">Diskon (PUZZLE10)</span>
+            <span class="font-mono text-mono-code text-badge-success-text tabular-nums">-Rp15.000</span>
+          </div>
+        </div>
+      </details>
+
+    </main>
+
+    <!-- Sticky Bottom Bar -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 bg-light-background border-t border-light-border px-md py-sm">
+      <div class="flex items-center justify-between mb-xs">
+        <span class="font-body text-body-mobile font-medium text-light-on-surface-muted">Total</span>
+        <span class="font-mono text-h2 font-bold text-light-secondary tabular-nums">Total Rp295.000</span>
+      </div>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-12 inline-flex items-center justify-center gap-xs px-md rounded-md bg-light-primary text-light-on-primary font-body font-semibold text-body-mobile hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="body-mobile">Buat Pesanan</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voucher — Primus Store Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'destructive': '#991B1B',
+        'on-destructive': '#FFFFFF',
+        'badge-info-bg': '#DBEAFE',
+        'badge-info-text': '#1D4ED8',
+        'badge-warning-bg': '#FEF3C7',
+        'badge-warning-text': '#B45309',
+        'badge-success-bg': '#DCFCE7',
+        'badge-success-text': '#166534',
+        'badge-error-bg': '#FEE2E2',
+        'badge-error-text': '#991B1B',
+        'admin-bg': '#F8FAFC',
+        'admin-surface': '#F1F5F9',
+        'admin-border': '#E2E8F0',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F2447',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1E293B',
+        'light-surface': '#EEF2F8',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#DBE3EE',
+        'light-icon': '#94A3B8',
+        'dark-primary': '#C9660A',
+        'dark-on-primary': '#0F1725',
+        'dark-secondary': '#16325C',
+        'dark-on-secondary': '#E2E8F0',
+        'dark-background': '#0F1725',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#151E2E',
+        'dark-on-surface': '#E2E8F0',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#223047',
+        'dark-icon': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-mobile': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-price': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-shadow { box-shadow: 0 1px 2px rgba(15, 36, 71, 0.06); }
+    .modal-shadow { box-shadow: 0 16px 40px rgba(15, 36, 71, 0.20); }
+  </style>
+</head>
+<body class="bg-admin-bg text-light-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] w-full flex bg-admin-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navy Sidebar (260px) -->
+    <aside style="width: 260px;" class="shrink-0 min-h-[1024px] bg-light-secondary text-light-on-secondary flex flex-col border-r border-dark-border" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-lg py-md border-b border-dark-border flex items-center justify-between gap-xs">
+        <div class="flex items-center gap-xs">
+          <svg class="w-7 h-7 text-light-on-secondary shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="3" y="3" width="22" height="22" rx="4"></rect>
+            <line x1="10.5" y1="3" x2="10.5" y2="25"></line>
+            <line x1="17.5" y1="3" x2="17.5" y2="25"></line>
+            <line x1="3" y1="10.5" x2="25" y2="10.5"></line>
+            <line x1="3" y1="17.5" x2="25" y2="17.5"></line>
+            <circle cx="21" cy="7" r="2" fill="#B45309" stroke="none"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="h3" class="font-h3 text-h3 text-light-on-secondary tracking-tight">Primus Store</span>
+            <span data-design-text-token="small" class="font-small text-small text-dark-on-surface-muted">Admin Panel</span>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Admin" class="flex-1 py-md flex flex-col gap-1">
+        <a href="#dashboard" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body" class="font-body text-body">Dashboard</span>
+        </a>
+
+        <a href="#produk" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">extension</span>
+          <span data-design-text-token="body" class="font-body text-body">Produk</span>
+        </a>
+
+        <a href="#kategori" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">category</span>
+          <span data-design-text-token="body" class="font-body text-body">Kategori</span>
+        </a>
+
+        <a href="#order" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="body" class="font-body text-body">Order</span>
+        </a>
+
+        <a href="#user" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">group</span>
+          <span data-design-text-token="body" class="font-body text-body">User</span>
+        </a>
+
+        <!-- Active: Voucher -->
+        <a href="#voucher" class="relative min-h-[44px] px-lg flex items-center gap-sm bg-dark-secondary text-light-on-secondary font-semibold transition-colors duration-state-change">
+          <span class="absolute left-0 top-0 bottom-0 w-1 bg-light-primary" aria-hidden="true"></span>
+          <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">confirmation_number</span>
+          <span class="font-body text-body font-semibold">Voucher</span>
+          <span class="ml-auto w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+        </a>
+
+        <a href="#laporan" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="body" class="font-body text-body">Laporan Penjualan</span>
+        </a>
+
+        <a href="#pengaturan" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+          <span data-design-text-token="body" class="font-body text-body">Pengaturan</span>
+        </a>
+
+        <a href="#audit-log" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+          <span data-design-text-token="body" class="font-body text-body">Audit Log</span>
+        </a>
+      </nav>
+
+      <div class="px-lg py-md border-t border-dark-border flex items-center gap-xs">
+        <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted shrink-0" aria-hidden="true">local_offer</span>
+        <span data-design-text-token="small" class="font-small text-small text-dark-on-surface-muted">Maks. 1 voucher / order</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Bar -->
+      <header class="bg-white border-b border-admin-border px-lg py-sm flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <h1 data-design-text-token="h1" class="font-h1 text-h1 text-light-secondary">Voucher</h1>
+          <span class="px-xs py-0.5 rounded-sm bg-admin-surface text-light-secondary font-small text-small font-semibold">Promo &amp; Diskon</span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <button type="button" onclick="openVoucherModal()" class="min-h-[44px] px-md rounded-md bg-light-primary text-light-on-primary font-body text-body font-semibold inline-flex items-center gap-xs hover:bg-light-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Buat Voucher</span>
+          </button>
+
+          <div class="flex items-center gap-xs pl-xs border-l border-admin-border">
+            <div class="w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center font-mono text-mono-code font-semibold shrink-0" aria-hidden="true">
+              RA
+            </div>
+            <div class="flex flex-col">
+              <span class="font-body text-body font-semibold text-light-secondary">Raka Pratama</span>
+              <span data-design-text-token="small" class="font-small text-small text-light-on-surface-muted">Super-Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main style="max-width: 1280px;" class="w-full mx-auto p-lg flex flex-col gap-lg">
+
+        <!-- Stats Row -->
+        <section aria-label="Ringkasan Voucher" class="grid grid-cols-3 gap-md">
+          <article class="bg-white border border-admin-border rounded-md p-md card-shadow flex items-center justify-between">
+            <div>
+              <span class="font-small text-small font-semibold text-light-on-surface-muted">Voucher Aktif</span>
+              <p class="font-mono text-mono-kpi font-bold text-light-secondary tabular-nums mt-1">6</p>
+            </div>
+            <span class="w-11 h-11 rounded-md bg-badge-success-bg text-badge-success-text flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified</span>
+            </span>
+          </article>
+
+          <article class="bg-white border border-admin-border rounded-md p-md card-shadow flex items-center justify-between">
+            <div>
+              <span class="font-small text-small font-semibold text-light-on-surface-muted">Terpakai Bulan Ini</span>
+              <p class="font-mono text-mono-kpi font-bold text-light-secondary tabular-nums mt-1">84</p>
+            </div>
+            <span class="w-11 h-11 rounded-md bg-badge-info-bg text-badge-info-text flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">redeem</span>
+            </span>
+          </article>
+
+          <article class="bg-white border border-admin-border rounded-md p-md card-shadow flex items-center justify-between">
+            <div>
+              <span class="font-small text-small font-semibold text-light-on-surface-muted">Total Diskon</span>
+              <p class="font-mono text-mono-kpi font-bold text-light-secondary tabular-nums mt-1">Rp2.100.000</p>
+            </div>
+            <span class="w-11 h-11 rounded-md bg-badge-warning-bg text-badge-warning-text flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+            </span>
+          </article>
+        </section>
+
+        <!-- Voucher Table -->
+        <section class="bg-white border border-admin-border rounded-md card-shadow overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-admin-surface border-b border-admin-border">
+                  <th class="px-md py-sm font-small text-small font-semibold text-light-secondary">Kode</th>
+                  <th class="px-sm py-sm font-small text-small font-semibold text-light-secondary">Tipe</th>
+                  <th class="px-sm py-sm font-small text-small font-semibold text-light-secondary">Nilai</th>
+                  <th class="px-sm py-sm font-small text-small font-semibold text-light-secondary">Min. Belanja</th>
+                  <th class="px-sm py-sm font-small text-small font-semibold text-light-secondary">Periode</th>
+                  <th class="px-sm py-sm font-small text-small font-semibold text-light-secondary">Terpakai / Batas</th>
+                  <th class="px-sm py-sm font-small text-small font-semibold text-light-secondary">Status</th>
+                  <th class="px-md py-sm font-small text-small font-semibold text-light-secondary text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-admin-border">
+                <!-- Row 1 -->
+                <tr class="hover:bg-admin-bg">
+                  <td class="px-md py-sm font-mono text-mono-code font-bold text-light-secondary">PUZZLE10</td>
+                  <td class="px-sm py-sm"><span class="px-xs py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text font-small text-small font-semibold">Persentase</span></td>
+                  <td class="px-sm py-sm font-mono text-small font-semibold text-light-secondary tabular-nums">10%</td>
+                  <td class="px-sm py-sm font-mono text-small text-light-secondary tabular-nums">Rp150.000</td>
+                  <td class="px-sm py-sm font-small text-small text-light-on-surface-muted whitespace-nowrap">01–31 Des 2026</td>
+                  <td class="px-sm py-sm">
+                    <div class="w-28 flex flex-col gap-1">
+                      <span class="font-mono text-small font-semibold text-light-secondary tabular-nums">42/100</span>
+                      <div class="w-full h-1.5 rounded-full bg-admin-surface overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 42%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-sm py-sm"><span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Aktif</span></td>
+                  <td class="px-md py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Ubah</button>
+                      <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-destructive font-small text-small font-semibold">Nonaktifkan</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr class="hover:bg-admin-bg">
+                  <td class="px-md py-sm font-mono text-mono-code font-bold text-light-secondary">PRIMUS15</td>
+                  <td class="px-sm py-sm"><span class="px-xs py-0.5 rounded-sm bg-badge-warning-bg text-badge-warning-text font-small text-small font-semibold">Nominal</span></td>
+                  <td class="px-sm py-sm font-mono text-small font-semibold text-light-secondary tabular-nums">Rp15.000</td>
+                  <td class="px-sm py-sm font-mono text-small text-light-secondary tabular-nums">Rp200.000</td>
+                  <td class="px-sm py-sm font-small text-small text-light-on-surface-muted whitespace-nowrap">01–31 Des 2026</td>
+                  <td class="px-sm py-sm">
+                    <div class="w-28 flex flex-col gap-1">
+                      <span class="font-mono text-small font-semibold text-light-secondary tabular-nums">28/50</span>
+                      <div class="w-full h-1.5 rounded-full bg-admin-surface overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 56%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-sm py-sm"><span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Aktif</span></td>
+                  <td class="px-md py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Ubah</button>
+                      <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-destructive font-small text-small font-semibold">Nonaktifkan</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr class="hover:bg-admin-bg">
+                  <td class="px-md py-sm font-mono text-mono-code font-bold text-light-secondary">ONGKIRFREE</td>
+                  <td class="px-sm py-sm"><span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold whitespace-nowrap">Gratis Ongkir</span></td>
+                  <td class="px-sm py-sm font-mono text-small font-semibold text-light-secondary tabular-nums">Rp20.000</td>
+                  <td class="px-sm py-sm font-mono text-small text-light-secondary tabular-nums">Rp250.000</td>
+                  <td class="px-sm py-sm font-small text-small text-light-on-surface-muted whitespace-nowrap">10–31 Des 2026</td>
+                  <td class="px-sm py-sm">
+                    <div class="w-28 flex flex-col gap-1">
+                      <span class="font-mono text-small font-semibold text-light-secondary tabular-nums">14/80</span>
+                      <div class="w-full h-1.5 rounded-full bg-admin-surface overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 18%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-sm py-sm"><span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Aktif</span></td>
+                  <td class="px-md py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Ubah</button>
+                      <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-destructive font-small text-small font-semibold">Nonaktifkan</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Scheduled -->
+                <tr class="hover:bg-admin-bg">
+                  <td class="px-md py-sm font-mono text-mono-code font-bold text-light-secondary">TAHUNBARU27</td>
+                  <td class="px-sm py-sm"><span class="px-xs py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text font-small text-small font-semibold">Persentase</span></td>
+                  <td class="px-sm py-sm font-mono text-small font-semibold text-light-secondary tabular-nums">15%</td>
+                  <td class="px-sm py-sm font-mono text-small text-light-secondary tabular-nums">Rp300.000</td>
+                  <td class="px-sm py-sm font-small text-small text-light-on-surface-muted whitespace-nowrap">01–07 Jan 2027</td>
+                  <td class="px-sm py-sm">
+                    <div class="w-28 flex flex-col gap-1">
+                      <span class="font-mono text-small font-semibold text-light-secondary tabular-nums">0/150</span>
+                      <div class="w-full h-1.5 rounded-full bg-admin-surface overflow-hidden">
+                        <div class="h-full bg-accent rounded-full" style="width: 0%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-sm py-sm"><span class="px-xs py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text font-small text-small font-semibold">Dijadwalkan</span></td>
+                  <td class="px-md py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Ubah</button>
+                      <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-destructive font-small text-small font-semibold">Nonaktifkan</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5: Ended -->
+                <tr class="hover:bg-admin-bg">
+                  <td class="px-md py-sm font-mono text-mono-code font-bold text-light-on-surface-muted">NOVPUZZLE</td>
+                  <td class="px-sm py-sm"><span class="px-xs py-0.5 rounded-sm bg-admin-surface text-light-on-surface-muted font-small text-small font-semibold">Nominal</span></td>
+                  <td class="px-sm py-sm font-mono text-small text-light-on-surface-muted tabular-nums">Rp25.000</td>
+                  <td class="px-sm py-sm font-mono text-small text-light-on-surface-muted tabular-nums">Rp350.000</td>
+                  <td class="px-sm py-sm font-small text-small text-light-on-surface-muted whitespace-nowrap">01–30 Nov 2026</td>
+                  <td class="px-sm py-sm">
+                    <div class="w-28 flex flex-col gap-1">
+                      <span class="font-mono text-small font-semibold text-light-on-surface-muted tabular-nums">60/60</span>
+                      <div class="w-full h-1.5 rounded-full bg-admin-surface overflow-hidden">
+                        <div class="h-full bg-light-on-surface-muted rounded-full" style="width: 100%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-sm py-sm"><span class="px-xs py-0.5 rounded-sm bg-admin-surface text-light-on-surface-muted font-small text-small font-semibold">Berakhir</span></td>
+                  <td class="px-md py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Ubah</button>
+                      <button type="button" class="min-h-[36px] px-xs rounded-sm border border-admin-border bg-white text-light-on-surface-muted font-small text-small font-semibold">Nonaktifkan</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal (560px): Buat Voucher with Duplicate-Code Error State -->
+  <div id="voucher-modal" class="fixed inset-0 z-50 bg-light-secondary/45 flex items-center justify-center p-md">
+    <div style="width: 560px;" role="dialog" aria-modal="true" aria-labelledby="voucher-modal-title" class="max-w-full bg-white border border-admin-border rounded-lg modal-shadow flex flex-col overflow-hidden">
+
+      <header class="px-lg py-md border-b border-admin-border flex items-center justify-between">
+        <div>
+          <h2 id="voucher-modal-title" data-design-text-token="h2" class="font-h2 text-h2 text-light-secondary">Buat Voucher</h2>
+          <p class="font-small text-small text-light-on-surface-muted">Aturan sistem: <span class="font-semibold text-light-secondary">1 voucher per order</span></p>
+        </div>
+        <button type="button" onclick="closeVoucherModal()" aria-label="Tutup modal" class="min-w-[44px] min-h-[44px] rounded-md text-light-on-surface-muted inline-flex items-center justify-center hover:bg-admin-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form class="p-lg flex flex-col gap-md">
+        <!-- Kode with Duplicate Error State -->
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <label for="voucher-code" class="font-body text-body font-semibold text-light-secondary">Kode Voucher <span class="text-destructive">*</span></label>
+            <button type="button" class="font-small text-small font-semibold text-light-primary hover:underline">Buat otomatis</button>
+          </div>
+          <input id="voucher-code" type="text" value="PUZZLE10" aria-invalid="true" aria-describedby="err-duplicate-code" class="h-[44px] w-full px-sm rounded-sm border border-destructive bg-white font-mono text-mono-code font-bold uppercase text-light-secondary focus:outline-none focus:ring-2 focus:ring-destructive/30">
+          <span id="err-duplicate-code" role="alert" class="font-small text-small text-destructive font-semibold">
+            Kode &#34;PUZZLE10&#34; sudah digunakan, masukkan kode unik lainnya.
+          </span>
+        </div>
+
+        <!-- Tipe Segmented Control -->
+        <div class="flex flex-col gap-1">
+          <span class="font-body text-body font-semibold text-light-secondary">Tipe Diskon</span>
+          <div class="grid grid-cols-3 p-1 rounded-md bg-admin-surface border border-admin-border gap-1">
+            <button type="button" class="min-h-10 rounded-sm bg-white text-light-secondary font-small text-small font-semibold card-shadow">Persentase</button>
+            <button type="button" class="min-h-10 rounded-sm text-light-on-surface-muted font-small text-small font-semibold hover:text-light-secondary">Nominal</button>
+            <button type="button" class="min-h-10 rounded-sm text-light-on-surface-muted font-small text-small font-semibold hover:text-light-secondary">Gratis Ongkir</button>
+          </div>
+        </div>
+
+        <!-- Nilai, Min Belanja, Min Item -->
+        <div class="grid grid-cols-3 gap-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-small text-small font-semibold text-light-secondary">Nilai (%)</span>
+            <input type="number" value="10" class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white font-mono text-mono-code text-light-secondary tabular-nums focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-small text-small font-semibold text-light-secondary">Min. Belanja</span>
+            <input type="text" value="Rp150.000" class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white font-mono text-mono-code text-light-secondary tabular-nums focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-small text-small font-semibold text-light-secondary">Min. Item</span>
+            <input type="number" value="1" class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white font-mono text-mono-code text-light-secondary tabular-nums focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+          </label>
+        </div>
+
+        <!-- Kategori Berlaku (Multi-select) -->
+        <div class="flex flex-col gap-1">
+          <span class="font-body text-body font-semibold text-light-secondary">Kategori berlaku</span>
+          <div class="flex flex-wrap gap-xs">
+            <label class="inline-flex items-center gap-1.5 px-sm py-1.5 rounded-sm border border-light-primary bg-badge-warning-bg text-badge-warning-text font-small text-small font-semibold cursor-pointer">
+              <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary/30">
+              <span>Speedcube</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-sm py-1.5 rounded-sm border border-light-primary bg-badge-warning-bg text-badge-warning-text font-small text-small font-semibold cursor-pointer">
+              <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary/30">
+              <span>Kayu Burr</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-sm py-1.5 rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold cursor-pointer">
+              <input type="checkbox" class="rounded text-light-primary focus:ring-light-primary/30">
+              <span>Gear Puzzle</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Periode & Batas Pemakaian -->
+        <div class="grid grid-cols-3 gap-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-small text-small font-semibold text-light-secondary">Mulai</span>
+            <input type="date" value="2026-12-16" class="h-[44px] w-full px-xs rounded-sm border border-admin-border bg-white font-mono text-small text-light-secondary focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-small text-small font-semibold text-light-secondary">Berakhir</span>
+            <input type="date" value="2026-12-31" class="h-[44px] w-full px-xs rounded-sm border border-admin-border bg-white font-mono text-small text-light-secondary focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-small text-small font-semibold text-light-secondary">Batas Pakai</span>
+            <input type="number" value="100" class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white font-mono text-mono-code text-light-secondary tabular-nums focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+          </label>
+        </div>
+      </form>
+
+      <footer class="px-lg py-md bg-admin-bg border-t border-admin-border flex items-center justify-between gap-sm">
+        <span class="font-small text-small text-light-on-surface-muted">1 voucher per order</span>
+        <div class="flex items-center gap-sm">
+          <button type="button" onclick="closeVoucherModal()" class="min-h-[44px] px-md rounded-md border border-admin-border bg-white text-light-secondary font-body text-body font-semibold">Batal</button>
+          <button type="button" onclick="closeVoucherModal()" class="min-h-[44px] px-md rounded-md bg-light-primary text-light-on-primary font-body text-body font-semibold">Simpan</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    function openVoucherModal() {
+      document.getElementById('voucher-modal').classList.remove('hidden');
+    }
+    function closeVoucherModal() {
+      document.getElementById('voucher-modal').classList.add('hidden');
+    }
+  </script>
+
+
+
+</body></html>

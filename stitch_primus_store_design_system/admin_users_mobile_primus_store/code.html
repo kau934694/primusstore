@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pelanggan (Mobile) — Primus Store Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'destructive': '#991B1B',
+        'on-destructive': '#FFFFFF',
+        'badge-info-bg': '#DBEAFE',
+        'badge-info-text': '#1D4ED8',
+        'badge-warning-bg': '#FEF3C7',
+        'badge-warning-text': '#B45309',
+        'badge-success-bg': '#DCFCE7',
+        'badge-success-text': '#166534',
+        'badge-error-bg': '#FEE2E2',
+        'badge-error-text': '#991B1B',
+        'admin-bg': '#F8FAFC',
+        'admin-surface': '#F1F5F9',
+        'admin-border': '#E2E8F0',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F2447',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1E293B',
+        'light-surface': '#EEF2F8',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#DBE3EE',
+        'light-icon': '#94A3B8',
+        'dark-primary': '#C9660A',
+        'dark-on-primary': '#0F1725',
+        'dark-secondary': '#16325C',
+        'dark-on-secondary': '#E2E8F0',
+        'dark-background': '#0F1725',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#151E2E',
+        'dark-on-surface': '#E2E8F0',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#223047',
+        'dark-icon': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-mobile': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-price': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-shadow { box-shadow: 0 1px 2px rgba(15, 36, 71, 0.06); }
+  </style>
+</head>
+<body class="bg-admin-bg text-light-on-background font-body antialiased">
+
+  <!-- List View -->
+  <div id="user-list-view" class="min-h-[884px] w-full flex flex-col bg-admin-bg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-secondary text-light-on-secondary border-b border-dark-border px-md py-xs flex items-center justify-between gap-xs">
+      <div class="flex items-center gap-xs">
+        <button type="button" aria-label="Menu navigasi" class="min-w-[44px] min-h-[44px] rounded-md text-light-on-secondary inline-flex items-center justify-center hover:bg-dark-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-xs">
+          <h1 data-design-text-token="h3" class="font-h3 text-h3 text-light-on-secondary">Pelanggan</h1>
+          <span class="px-xs py-0.5 rounded-sm bg-dark-secondary text-light-on-secondary font-mono text-small font-semibold tabular-nums">342</span>
+        </div>
+      </div>
+
+      <button type="button" aria-label="Notifikasi" class="relative min-w-[44px] min-h-[44px] rounded-md text-light-on-secondary inline-flex items-center justify-center hover:bg-dark-secondary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+        <span class="w-2 h-2 rounded-full bg-light-primary absolute top-2.5 right-2.5" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <!-- Search & Filter Chips -->
+    <section class="bg-white border-b border-admin-border px-md py-sm flex flex-col gap-xs">
+      <label class="relative block">
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+        <input type="search" placeholder="Cari nama atau email..." class="h-[44px] w-full pl-9 pr-sm rounded-sm border border-admin-border bg-white text-body-mobile text-light-on-background placeholder:text-light-on-surface-muted focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+      </label>
+
+      <div class="flex items-center gap-xs overflow-x-auto pb-1">
+        <button type="button" class="min-h-[36px] px-sm rounded-sm bg-light-secondary text-light-on-secondary font-small text-small font-semibold whitespace-nowrap shrink-0">Semua (342)</button>
+        <button type="button" class="min-h-[36px] px-sm rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold whitespace-nowrap shrink-0">Aktif (338)</button>
+        <button type="button" class="min-h-[36px] px-sm rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold whitespace-nowrap shrink-0">Diblokir (4)</button>
+        <button type="button" class="min-h-[36px] px-sm rounded-sm border border-admin-border bg-white text-light-secondary font-small text-small font-semibold whitespace-nowrap shrink-0">Pernah Order</button>
+      </div>
+    </section>
+
+    <!-- Main Card List -->
+    <main class="p-md flex flex-col gap-sm">
+
+      <!-- Super-admin info note -->
+      <div class="bg-badge-info-bg border border-light-border rounded-md px-sm py-xs flex items-center gap-xs">
+        <span class="material-symbols-outlined text-[18px] text-badge-info-text shrink-0" aria-hidden="true">info</span>
+        <span class="font-small text-small text-badge-info-text font-semibold">Hanya 1 super-admin pada versi ini</span>
+      </div>
+
+      <!-- Card 1 -->
+      <button type="button" onclick="openUserDetail(&#39;Budi Santoso&#39;, &#39;BS&#39;, &#39;budi.santoso@gmail.com&#39;, &#39;+62 812-3456-7890&#39;, &#39;Aktif&#39;)" class="w-full text-left bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-xs hover:border-light-primary">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="w-10 h-10 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center font-mono text-small font-bold shrink-0" aria-hidden="true">BS</span>
+            <div class="min-w-0">
+              <p class="font-body text-body-mobile font-semibold text-light-secondary truncate">Budi Santoso</p>
+              <p class="font-small text-small text-light-on-surface-muted truncate">budi.santoso@gmail.com</p>
+            </div>
+          </div>
+          <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold shrink-0">Aktif</span>
+        </div>
+
+        <div class="pt-xs border-t border-admin-border flex items-center justify-between gap-xs">
+          <span class="font-mono text-small text-light-on-surface-muted tabular-nums">+62 812-3456-7890</span>
+          <div class="flex items-center gap-xs">
+            <span class="font-mono text-small font-semibold text-light-secondary tabular-nums">5 order · Rp1.145.000</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Card 2 -->
+      <button type="button" onclick="openUserDetail(&#39;Siti Lestari&#39;, &#39;SL&#39;, &#39;siti.lestari@yahoo.co.id&#39;, &#39;+62 813-9876-5432&#39;, &#39;Aktif&#39;)" class="w-full text-left bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-xs hover:border-light-primary">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="w-10 h-10 rounded-full bg-admin-surface text-light-secondary border border-admin-border flex items-center justify-center font-mono text-small font-bold shrink-0" aria-hidden="true">SL</span>
+            <div class="min-w-0">
+              <p class="font-body text-body-mobile font-semibold text-light-secondary truncate">Siti Lestari</p>
+              <p class="font-small text-small text-light-on-surface-muted truncate">siti.lestari@yahoo.co.id</p>
+            </div>
+          </div>
+          <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold shrink-0">Aktif</span>
+        </div>
+
+        <div class="pt-xs border-t border-admin-border flex items-center justify-between gap-xs">
+          <span class="font-mono text-small text-light-on-surface-muted tabular-nums">+62 813-9876-5432</span>
+          <div class="flex items-center gap-xs">
+            <span class="font-mono text-small font-semibold text-light-secondary tabular-nums">3 order · Rp640.000</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Card 3 -->
+      <button type="button" onclick="openUserDetail(&#39;Dimas Wijaya&#39;, &#39;DW&#39;, &#39;dimas.w@outlook.com&#39;, &#39;+62 857-1122-3344&#39;, &#39;Aktif&#39;)" class="w-full text-left bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-xs hover:border-light-primary">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="w-10 h-10 rounded-full bg-admin-surface text-light-secondary border border-admin-border flex items-center justify-center font-mono text-small font-bold shrink-0" aria-hidden="true">DW</span>
+            <div class="min-w-0">
+              <p class="font-body text-body-mobile font-semibold text-light-secondary truncate">Dimas Wijaya</p>
+              <p class="font-small text-small text-light-on-surface-muted truncate">dimas.w@outlook.com</p>
+            </div>
+          </div>
+          <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold shrink-0">Aktif</span>
+        </div>
+
+        <div class="pt-xs border-t border-admin-border flex items-center justify-between gap-xs">
+          <span class="font-mono text-small text-light-on-surface-muted tabular-nums">+62 857-1122-3344</span>
+          <div class="flex items-center gap-xs">
+            <span class="font-mono text-small font-semibold text-light-secondary tabular-nums">0 order · Rp0</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Card 4: Blocked -->
+      <button type="button" onclick="openUserDetail(&#39;Agus Ramadhan&#39;, &#39;AR&#39;, &#39;agus.ramadhan99@gmail.com&#39;, &#39;+62 878-5566-7788&#39;, &#39;Diblokir&#39;)" class="w-full text-left bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-xs hover:border-light-primary">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="w-10 h-10 rounded-full bg-badge-error-bg text-badge-error-text flex items-center justify-center font-mono text-small font-bold shrink-0" aria-hidden="true">AR</span>
+            <div class="min-w-0">
+              <p class="font-body text-body-mobile font-semibold text-light-secondary truncate">Agus Ramadhan</p>
+              <p class="font-small text-small text-light-on-surface-muted truncate">agus.ramadhan99@gmail.com</p>
+            </div>
+          </div>
+          <span class="px-xs py-0.5 rounded-sm bg-badge-error-bg text-badge-error-text font-small text-small font-semibold shrink-0">Diblokir</span>
+        </div>
+
+        <div class="pt-xs border-t border-admin-border flex items-center justify-between gap-xs">
+          <span class="font-mono text-small text-light-on-surface-muted tabular-nums">+62 878-5566-7788</span>
+          <div class="flex items-center gap-xs">
+            <span class="font-mono text-small font-semibold text-light-secondary tabular-nums">2 order · Rp320.000</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Card 5 -->
+      <button type="button" onclick="openUserDetail(&#39;Nadia Kusuma&#39;, &#39;NK&#39;, &#39;nadia.kusuma@icloud.com&#39;, &#39;+62 821-4455-6677&#39;, &#39;Aktif&#39;)" class="w-full text-left bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-xs hover:border-light-primary">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="w-10 h-10 rounded-full bg-admin-surface text-light-secondary border border-admin-border flex items-center justify-center font-mono text-small font-bold shrink-0" aria-hidden="true">NK</span>
+            <div class="min-w-0">
+              <p class="font-body text-body-mobile font-semibold text-light-secondary truncate">Nadia Kusuma</p>
+              <p class="font-small text-small text-light-on-surface-muted truncate">nadia.kusuma@icloud.com</p>
+            </div>
+          </div>
+          <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold shrink-0">Aktif</span>
+        </div>
+
+        <div class="pt-xs border-t border-admin-border flex items-center justify-between gap-xs">
+          <span class="font-mono text-small text-light-on-surface-muted tabular-nums">+62 821-4455-6677</span>
+          <div class="flex items-center gap-xs">
+            <span class="font-mono text-small font-semibold text-light-secondary tabular-nums">8 order · Rp2.480.000</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </div>
+        </div>
+      </button>
+
+    </main>
+  </div>
+
+  <!-- Full-Screen Detail View (Opened on Card Tap) -->
+  <div id="user-detail-view" class="hidden fixed inset-0 z-40 bg-admin-bg flex flex-col overflow-y-auto">
+
+    <!-- Detail Sticky Header -->
+    <header class="sticky top-0 z-30 bg-light-secondary text-light-on-secondary border-b border-dark-border px-md py-xs flex items-center justify-between gap-xs">
+      <div class="flex items-center gap-xs min-w-0">
+        <button type="button" onclick="closeUserDetail()" aria-label="Kembali ke daftar pelanggan" class="min-w-[44px] min-h-[44px] rounded-md text-light-on-secondary inline-flex items-center justify-center hover:bg-dark-secondary shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="min-w-0">
+          <h2 id="detail-name" class="font-h3 text-h3 text-light-on-secondary truncate">Budi Santoso</h2>
+          <p id="detail-email" class="font-small text-small text-dark-on-surface-muted truncate">budi.santoso@gmail.com</p>
+        </div>
+      </div>
+      <span id="detail-status" class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold shrink-0">Aktif</span>
+    </header>
+
+    <!-- Tabs: Profil, Alamat, Order -->
+    <nav aria-label="Tab Detail Pelanggan" class="bg-white border-b border-admin-border grid grid-cols-3">
+      <button type="button" data-tab-btn="profil" onclick="switchTab(&#39;profil&#39;)" class="min-h-[44px] border-b-2 border-light-primary text-light-primary font-body text-body-mobile font-semibold">Profil</button>
+      <button type="button" data-tab-btn="alamat" onclick="switchTab(&#39;alamat&#39;)" class="min-h-[44px] border-b-2 border-transparent text-light-on-surface-muted font-body text-body-mobile font-semibold">Alamat</button>
+      <button type="button" data-tab-btn="order" onclick="switchTab(&#39;order&#39;)" class="min-h-[44px] border-b-2 border-transparent text-light-on-surface-muted font-body text-body-mobile font-semibold">Order</button>
+    </nav>
+
+    <!-- Tab Panels -->
+    <div class="p-md flex-1 flex flex-col gap-md">
+
+      <!-- Tab: Profil -->
+      <div id="tab-profil" class="flex flex-col gap-md">
+        <div class="bg-white border border-admin-border rounded-md p-md card-shadow flex items-center gap-sm">
+          <span id="detail-avatar" class="w-12 h-12 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center font-mono text-body font-bold shrink-0" aria-hidden="true">BS</span>
+          <div class="min-w-0">
+            <p id="detail-phone" class="font-mono text-body-mobile font-semibold text-light-secondary tabular-nums">+62 812-3456-7890</p>
+            <p class="font-small text-small text-light-on-surface-muted">Terdaftar sejak 12 Jan 2026</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="bg-white border border-admin-border rounded-md p-md card-shadow">
+            <span class="font-small text-small text-light-on-surface-muted">Total Order</span>
+            <p class="font-mono text-h2 font-bold text-light-secondary tabular-nums">5</p>
+          </div>
+          <div class="bg-white border border-admin-border rounded-md p-md card-shadow">
+            <span class="font-small text-small text-light-on-surface-muted">Total Belanja</span>
+            <p class="font-mono text-h3 font-bold text-light-secondary tabular-nums">Rp1.145.000</p>
+          </div>
+        </div>
+
+        <div class="bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-xs">
+          <span class="font-small text-small font-semibold text-light-on-surface-muted">Tiket CS Terbuka</span>
+          <div class="flex items-center justify-between gap-xs">
+            <span class="font-mono text-small font-semibold text-light-secondary">#CS-2026-0118</span>
+            <span class="px-xs py-0.5 rounded-sm bg-badge-warning-bg text-badge-warning-text font-small text-small font-semibold">Terbuka</span>
+          </div>
+          <p class="font-small text-small text-light-on-background">Pertanyaan pelumas speedcube untuk anak 8 tahun</p>
+        </div>
+
+        <button type="button" class="min-h-[44px] w-full px-md rounded-md border border-destructive bg-white text-destructive font-body text-body-mobile font-semibold inline-flex items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">block</span>
+          <span>Blokir Akun</span>
+        </button>
+      </div>
+
+      <!-- Tab: Alamat -->
+      <div id="tab-alamat" class="hidden flex-col gap-sm">
+        <div class="bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-xs">
+            <span class="font-body text-body-mobile font-semibold text-light-secondary">Rumah Utama</span>
+            <span class="px-xs py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text font-small text-small font-semibold">Zona 1 · Jabodetabek</span>
+          </div>
+          <p class="font-small text-small text-light-on-background">Jl. Kemang Raya No. 42, Mampang Prapatan, Jakarta Selatan 12730</p>
+        </div>
+
+        <div class="bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-xs">
+            <span class="font-body text-body-mobile font-semibold text-light-secondary">Kantor</span>
+            <span class="px-xs py-0.5 rounded-sm bg-admin-surface text-light-secondary font-small text-small font-semibold">Zona 2 · Bandung</span>
+          </div>
+          <p class="font-small text-small text-light-on-background">Jl. Dago No. 118, Coblong, Kota Bandung 40135</p>
+        </div>
+      </div>
+
+      <!-- Tab: Order -->
+      <div id="tab-order" class="hidden flex-col gap-sm">
+        <div class="bg-white border border-admin-border rounded-md p-md card-shadow flex items-center justify-between gap-sm">
+          <div>
+            <p class="font-mono text-small font-semibold text-light-primary">#PRM-20261216-0042</p>
+            <p class="font-small text-small text-light-on-surface-muted">16 Des 2026 · 2 item</p>
+          </div>
+          <div class="text-right">
+            <span class="px-xs py-0.5 rounded-sm bg-badge-warning-bg text-badge-warning-text font-small text-small font-semibold">Diproses</span>
+            <p class="font-mono text-small font-bold text-light-secondary tabular-nums mt-1">Rp295.000</p>
+          </div>
+        </div>
+
+        <div class="bg-white border border-admin-border rounded-md p-md card-shadow flex items-center justify-between gap-sm">
+          <div>
+            <p class="font-mono text-small font-semibold text-light-secondary">#PRM-20261128-0019</p>
+            <p class="font-small text-small text-light-on-surface-muted">28 Nov 2026 · 3 item</p>
+          </div>
+          <div class="text-right">
+            <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Diterima</span>
+            <p class="font-mono text-small font-bold text-light-secondary tabular-nums mt-1">Rp480.000</p>
+          </div>
+        </div>
+
+        <div class="bg-white border border-admin-border rounded-md p-md card-shadow flex items-center justify-between gap-sm">
+          <div>
+            <p class="font-mono text-small font-semibold text-light-secondary">#PRM-20261014-0008</p>
+            <p class="font-small text-small text-light-on-surface-muted">14 Okt 2026 · 2 item</p>
+          </div>
+          <div class="text-right">
+            <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Diterima</span>
+            <p class="font-mono text-small font-bold text-light-secondary tabular-nums mt-1">Rp370.000</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function openUserDetail(name, initials, email, phone, status) {
+      document.getElementById('detail-name').textContent = name;
+      document.getElementById('detail-avatar').textContent = initials;
+      document.getElementById('detail-email').textContent = email;
+      document.getElementById('detail-phone').textContent = phone;
+      const badge = document.getElementById('detail-status');
+      badge.textContent = status;
+      badge.className = status === 'Diblokir'
+        ? 'px-xs py-0.5 rounded-sm bg-badge-error-bg text-badge-error-text font-small text-small font-semibold shrink-0'
+        : 'px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold shrink-0';
+      switchTab('profil');
+      document.getElementById('user-detail-view').classList.remove('hidden');
+    }
+
+    function closeUserDetail() {
+      document.getElementById('user-detail-view').classList.add('hidden');
+    }
+
+    function switchTab(tab) {
+      ['profil', 'alamat', 'order'].forEach((t) => {
+        const panel = document.getElementById('tab-' + t);
+        const btn = document.querySelector('[data-tab-btn="' + t + '"]');
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          panel.classList.add('flex');
+          btn.className = 'min-h-[44px] border-b-2 border-light-primary text-light-primary font-body text-body-mobile font-semibold';
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('flex');
+          btn.className = 'min-h-[44px] border-b-2 border-transparent text-light-on-surface-muted font-body text-body-mobile font-semibold';
+        }
+      });
+    }
+  </script>
+
+
+
+</body></html>

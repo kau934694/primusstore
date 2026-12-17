@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ── Primus Store Design Tokens (light/dark) ── */
+/* Satu sumber: desain-token.json & theme.md. Di-generate ke CSS variables. */
+
+:root,
+:root[data-theme='light'] {
+  /* Brand */
+  --color-brand-primary: #b45309;
+  --color-brand-secondary: #0f2447;
+  --color-brand-tertiary: #1d4ed8;
+
+  /* Neutral */
+  --color-neutral-50: #f8f9fb;
+  --color-neutral-100: #eef2f8;
+  --color-neutral-200: #dbe3ee;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-600: #475569;
+  --color-neutral-900: #1e293b;
+
+  /* Status */
+  --color-status-new: #1d4ed8;
+  --color-status-new-bg: #dbeafe;
+  --color-status-processing: #b45309;
+  --color-status-processing-bg: #fef3c7;
+  --color-status-ready: #166534;
+  --color-status-ready-bg: #dcfce7;
+  --color-status-shipped: #1d4ed8;
+  --color-status-shipped-bg: #dbeafe;
+  --color-status-delivered: #166534;
+  --color-status-delivered-bg: #dcfce7;
+  --color-status-paid: #166534;
+  --color-status-paid-bg: #dcfce7;
+  --color-status-pending: #b45309;
+  --color-status-pending-bg: #fef3c7;
+  --color-status-cancelled: #991b1b;
+  --color-status-cancelled-bg: #fee2e2;
+  --color-status-refunded: #991b1b;
+  --color-status-refunded-bg: #fee2e2;
+  --color-success: #166534;
+  --color-success-bg: #dcfce7;
+  --color-error: #991b1b;
+  --color-error-bg: #fee2e2;
+  --color-warning: #b45309;
+  --color-warning-bg: #fef3c7;
+  --color-info: #1d4ed8;
+  --color-info-bg: #dbeafe;
+
+  /* Semantik (dipakai komponen) */
+  --color-bg: var(--color-neutral-50);
+  --color-surface: var(--color-neutral-100);
+  --color-border: var(--color-neutral-200);
+  --color-text: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-primary: var(--color-brand-primary);
+  --color-secondary: var(--color-brand-secondary);
+  --color-accent: var(--color-brand-tertiary);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 2px rgba(15, 36, 71, 0.08);
+  --shadow-md: 0 4px 12px rgba(15, 36, 71, 0.1);
+  --shadow-lg: 0 12px 32px rgba(15, 36, 71, 0.16);
+
+  /* Spacing unit */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Touch target */
+  --touch-target: 44px;
+}
+
+:root[data-theme='dark'] {
+  /* Brand */
+  --color-brand-primary: #c9660a;
+  --color-brand-secondary: #16325c;
+  --color-brand-tertiary: #2f5fe8;
+
+  /* Neutral */
+  --color-neutral-50: #0f1725;
+  --color-neutral-100: #151e2e;
+  --color-neutral-200: #223047;
+  --color-neutral-400: #5b6b82;
+  --color-neutral-600: #94a3b8;
+  --color-neutral-900: #e2e8f0;
+
+  /* Semantik */
+  --color-bg: var(--color-neutral-50);
+  --color-surface: var(--color-neutral-100);
+  --color-border: var(--color-neutral-200);
+  --color-text: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-primary: var(--color-brand-primary);
+  --color-secondary: var(--color-brand-secondary);
+  --color-accent: var(--color-brand-tertiary);
+}
+
+/* ── Base ── */
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Harga monospace (A1) */
+.price,
+.font-price {
+  font-family: var(--font-mono);
+}
+
+/* Focus ring (WCAG AA) */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

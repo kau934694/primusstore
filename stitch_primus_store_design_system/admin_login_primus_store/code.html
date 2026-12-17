@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Admin — Primus Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'destructive': '#991B1B',
+        'on-destructive': '#FFFFFF',
+        'badge-info-bg': '#DBEAFE',
+        'badge-info-text': '#1D4ED8',
+        'badge-warning-bg': '#FEF3C7',
+        'badge-warning-text': '#B45309',
+        'badge-success-bg': '#DCFCE7',
+        'badge-success-text': '#166534',
+        'badge-error-bg': '#FEE2E2',
+        'badge-error-text': '#991B1B',
+        'admin-bg': '#F8FAFC',
+        'admin-surface': '#F1F5F9',
+        'admin-border': '#E2E8F0',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F2447',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1E293B',
+        'light-surface': '#EEF2F8',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#DBE3EE',
+        'light-icon': '#94A3B8',
+        'dark-primary': '#C9660A',
+        'dark-on-primary': '#0F1725',
+        'dark-secondary': '#16325C',
+        'dark-on-secondary': '#E2E8F0',
+        'dark-background': '#0F1725',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#151E2E',
+        'dark-on-surface': '#E2E8F0',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#223047',
+        'dark-icon': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-mobile': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-price': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+    .card-shadow { box-shadow: 0 1px 2px rgba(15, 36, 71, 0.06); }
+  </style>
+</head>
+<body class="bg-admin-bg text-light-on-background font-body antialiased">
+
+  <main class="relative min-h-[1024px] w-full flex flex-col items-center justify-center p-lg overflow-hidden bg-admin-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Faint thin blueprint-style drafting grid lines -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-60" aria-hidden="true">
+      <defs>
+        <pattern id="blueprint-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E2E8F0" stroke-width="1"></path>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#blueprint-grid)"></rect>
+    </svg>
+
+    <!-- Subtle line-art puzzle gear watermark -->
+    <svg class="pointer-events-none absolute -bottom-16 -right-16 w-80 h-80 text-admin-border opacity-50" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+      <circle cx="100" cy="100" r="68"></circle>
+      <circle cx="100" cy="100" r="46"></circle>
+      <circle cx="100" cy="100" r="18"></circle>
+      <path d="M100 18v14M100 168v14M18 100h14M168 100h14M42 42l10 10M148 148l10 10M158 42l-10 10M52 148l-10 10"></path>
+    </svg>
+
+    <!-- Centered 400px Admin Login Card -->
+    <section aria-labelledby="login-heading" style="width: 100%; max-width: 400px;" class="relative z-10 bg-white border border-admin-border rounded-md card-shadow p-xl flex flex-col gap-lg">
+      <!-- Brand Header -->
+      <header class="flex flex-col gap-sm pb-md border-b border-admin-border">
+        <div class="flex items-center justify-between gap-xs">
+          <div class="flex items-center gap-xs">
+            <svg class="w-7 h-7 text-light-secondary shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="3" y="3" width="22" height="22" rx="4"></rect>
+              <line x1="10.5" y1="3" x2="10.5" y2="25"></line>
+              <line x1="17.5" y1="3" x2="17.5" y2="25"></line>
+              <line x1="3" y1="10.5" x2="25" y2="10.5"></line>
+              <line x1="3" y1="17.5" x2="25" y2="17.5"></line>
+              <circle cx="21" cy="7" r="2" fill="#B45309" stroke="none"></circle>
+            </svg>
+            <span data-design-text-token="h3" class="font-h3 text-h3 text-light-secondary tracking-tight">Primus Store</span>
+          </div>
+
+          <!-- Small Navy Badge "Admin Panel" -->
+          <span data-component-id="badge-admin-panel" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1.5 px-xs py-1 rounded-sm bg-light-secondary text-light-on-secondary shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <span data-design-text-token="small" class="font-small text-small font-semibold">Admin Panel</span>
+          </span>
+        </div>
+
+        <h1 id="login-heading" data-design-text-token="h1" class="font-h1 text-h1 text-light-secondary">Masuk Admin</h1>
+      </header>
+
+      <!-- Lockout State Banner (red-tint) -->
+      <div role="alert" class="rounded-sm bg-badge-error-bg border border-destructive/25 p-sm flex items-start gap-xs text-badge-error-text">
+        <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">lock_clock</span>
+        <div class="flex-1 flex flex-col gap-1">
+          <p data-design-text-token="small" class="font-small text-small text-badge-error-text text-pretty">
+            Terlalu banyak percobaan. Coba lagi dalam 15 menit
+          </p>
+          <div class="flex items-center gap-1">
+            <span data-design-text-token="small" class="font-small text-small text-badge-error-text">Sisa waktu:</span>
+            <span id="lockout-timer" data-design-text-token="mono-code" class="font-mono text-mono-code text-badge-error-text tabular-nums font-semibold">14:32</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Login Form -->
+      <form class="flex flex-col gap-md" onsubmit="return false;" novalidate>
+
+        <!-- Email Field -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1">
+          <span data-design-text-token="body" class="font-body text-body font-semibold text-light-secondary">Email</span>
+          <input type="email" inputmode="email" autocomplete="username" value="admin@primusstore.id" placeholder="nama@primusstore.id" aria-invalid="true" aria-describedby="login-error-msg" class="h-[44px] w-full px-sm rounded-sm border border-destructive bg-white text-body text-light-on-background placeholder:text-light-icon focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30 transition-colors duration-state-change ease-state-change">
+        </label>
+
+        <!-- Kata Sandi Field with Eye Toggle -->
+        <div class="flex flex-col gap-1">
+          <label for="admin-password" data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1">
+            <span data-design-text-token="body" class="font-body text-body font-semibold text-light-secondary">Kata Sandi</span>
+            <div class="relative flex items-center">
+              <input id="admin-password" type="password" autocomplete="current-password" value="••••••••••••" placeholder="Masukkan kata sandi" aria-invalid="true" aria-describedby="login-error-msg" class="h-[44px] w-full pl-sm pr-12 rounded-sm border border-destructive bg-white text-body text-light-on-background placeholder:text-light-icon focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30 transition-colors duration-state-change ease-state-change">
+              <button id="toggle-password-btn" type="button" aria-label="Tampilkan kata sandi" class="absolute right-0 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-light-on-surface-muted hover:text-light-secondary rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <!-- Red Error Text Below -->
+          <div id="login-error-msg" role="alert" class="flex items-center gap-1.5 text-destructive pt-1">
+            <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">error</span>
+            <span data-design-text-token="small" class="font-small text-small">Email atau kata sandi salah</span>
+          </div>
+        </div>
+
+        <!-- Copper Primary "Masuk" Button -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full min-h-[44px] px-md py-xs rounded-md bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-xs transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:opacity-80">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">login</span>
+          <span data-design-text-token="body" class="font-body text-body font-semibold">Masuk</span>
+        </button>
+
+      </form>
+
+      <!-- Security Note Footer (No registration link) -->
+      <footer class="pt-sm border-t border-admin-border flex items-center justify-center gap-xs text-light-on-surface-muted">
+        <span class="material-symbols-outlined text-[16px] text-light-icon shrink-0" aria-hidden="true">verified_user</span>
+        <p data-design-text-token="small" class="font-small text-small text-center">
+          Aktivitas login dicatat di audit log
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var passwordInput = document.getElementById('admin-password');
+      var toggleBtn = document.getElementById('toggle-password-btn');
+      var toggleIcon = document.getElementById('toggle-password-icon');
+
+      if (passwordInput && toggleBtn && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isHidden = passwordInput.getAttribute('type') === 'password';
+          passwordInput.setAttribute('type', isHidden ? 'text' : 'password');
+          toggleIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

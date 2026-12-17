@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primus Store — Profil (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'destructive': '#991B1B',
+        'on-destructive': '#FFFFFF',
+        'badge-info-bg': '#DBEAFE',
+        'badge-info-text': '#1D4ED8',
+        'badge-warning-bg': '#FEF3C7',
+        'badge-warning-text': '#B45309',
+        'badge-success-bg': '#DCFCE7',
+        'badge-success-text': '#166534',
+        'badge-error-bg': '#FEE2E2',
+        'badge-error-text': '#991B1B',
+        'admin-bg': '#F8FAFC',
+        'admin-surface': '#F1F5F9',
+        'admin-border': '#E2E8F0',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F2447',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1E293B',
+        'light-surface': '#EEF2F8',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#DBE3EE',
+        'light-icon': '#94A3B8',
+        'dark-primary': '#C9660A',
+        'dark-on-primary': '#0F1725',
+        'dark-secondary': '#16325C',
+        'dark-on-secondary': '#E2E8F0',
+        'dark-background': '#0F1725',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#151E2E',
+        'dark-on-surface': '#E2E8F0',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#223047',
+        'dark-icon': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-mobile': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-price': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .card-shadow { box-shadow: 0 1px 2px rgba(15, 36, 71, 0.06); }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Navy Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-secondary text-light-on-secondary border-b border-dark-border">
+      <div class="px-md py-sm flex items-center justify-between gap-sm min-h-[56px]">
+        <div class="flex items-center gap-xs">
+          <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+          <h1 class="font-h2 text-h2 text-light-on-secondary">Akun</h1>
+        </div>
+        <a href="#pesanan-saya" class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded-md text-body font-medium text-light-on-secondary hover:bg-dark-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Pesanan</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 px-md py-md pb-24 flex flex-col gap-md">
+
+      <!-- Avatar Header Card -->
+      <section aria-label="Profil pengguna" class="bg-light-surface border border-light-border rounded-md p-md card-shadow flex items-center gap-md">
+        <span class="w-16 h-16 rounded-full bg-light-secondary text-light-on-secondary font-mono text-h2 font-bold inline-flex items-center justify-center shrink-0">RP</span>
+        <div class="min-w-0 flex-1">
+          <h2 class="font-h2 text-h2 text-light-secondary truncate">Raka Pratama</h2>
+          <p class="font-mono text-mono-code text-light-on-surface-muted truncate">raka@primus.id</p>
+          <p class="font-mono text-small text-light-on-surface-muted tabular-nums">0812-3456-7890</p>
+        </div>
+      </section>
+
+      <!-- Account List Rows with Chevrons -->
+      <nav aria-label="Menu profil" class="bg-light-surface border border-light-border rounded-md card-shadow overflow-hidden">
+        <ul class="divide-y divide-light-border">
+          <li>
+            <a href="#data-pribadi" class="flex items-center justify-between gap-sm min-h-[52px] px-md py-sm hover:bg-light-background">
+              <span class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">person</span>
+                <span class="font-body text-body-mobile font-medium text-light-secondary">Data Pribadi</span>
+              </span>
+              <span class="material-symbols-outlined text-[20px] text-light-icon" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+
+          <li>
+            <button type="button" id="open-address-sheet" class="w-full flex items-center justify-between gap-sm min-h-[52px] px-md py-sm text-left hover:bg-light-background">
+              <span class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-mobile font-medium text-light-secondary">Alamat Saya</span>
+              </span>
+              <span class="flex items-center gap-xs">
+                <span class="px-xs py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text font-mono text-small font-semibold">2</span>
+                <span class="material-symbols-outlined text-[20px] text-light-icon" aria-hidden="true">chevron_right</span>
+              </span>
+            </button>
+          </li>
+
+          <li>
+            <a href="#ubah-sandi" class="flex items-center justify-between gap-sm min-h-[52px] px-md py-sm hover:bg-light-background">
+              <span class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">lock_reset</span>
+                <span class="font-body text-body-mobile font-medium text-light-secondary">Ubah Kata Sandi</span>
+              </span>
+              <span class="material-symbols-outlined text-[20px] text-light-icon" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#wishlist" class="flex items-center justify-between gap-sm min-h-[52px] px-md py-sm hover:bg-light-background">
+              <span class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">favorite</span>
+                <span class="font-body text-body-mobile font-medium text-light-secondary">Wishlist</span>
+              </span>
+              <span class="flex items-center gap-xs">
+                <span class="px-xs py-0.5 rounded-sm bg-light-background border border-light-border font-mono text-small font-semibold text-light-secondary">4</span>
+                <span class="material-symbols-outlined text-[20px] text-light-icon" aria-hidden="true">chevron_right</span>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#tiket-cs" class="flex items-center justify-between gap-sm min-h-[52px] px-md py-sm hover:bg-light-background">
+              <span class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">support_agent</span>
+                <span class="font-body text-body-mobile font-medium text-light-secondary">Tiket CS</span>
+              </span>
+              <span class="material-symbols-outlined text-[20px] text-light-icon" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#keluar" class="flex items-center justify-between gap-sm min-h-[52px] px-md py-sm hover:bg-badge-error-bg">
+              <span class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-destructive" aria-hidden="true">logout</span>
+                <span class="font-body text-body-mobile font-semibold text-destructive">Keluar</span>
+              </span>
+              <span class="material-symbols-outlined text-[20px] text-destructive" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+    </main>
+
+    <!-- Fixed Bottom Tab Bar ("Akun" Active) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 inset-x-0 z-30 bg-light-secondary text-light-on-secondary border-t border-dark-border">
+      <div class="grid grid-cols-5">
+        <a href="#beranda" class="flex flex-col items-center justify-center gap-0.5 min-h-[56px] py-xs text-dark-on-surface-muted hover:text-light-on-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="text-small font-medium">Beranda</span>
+        </a>
+        <a href="#katalog" class="flex flex-col items-center justify-center gap-0.5 min-h-[56px] py-xs text-dark-on-surface-muted hover:text-light-on-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">grid_view</span>
+          <span class="text-small font-medium">Katalog</span>
+        </a>
+        <a href="#wishlist" class="flex flex-col items-center justify-center gap-0.5 min-h-[56px] py-xs text-dark-on-surface-muted hover:text-light-on-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite</span>
+          <span class="text-small font-medium">Wishlist</span>
+        </a>
+        <a href="#keranjang" class="flex flex-col items-center justify-center gap-0.5 min-h-[56px] py-xs text-dark-on-surface-muted hover:text-light-on-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_cart</span>
+          <span class="text-small font-medium">Keranjang</span>
+        </a>
+        <a href="#akun" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-h-[56px] py-xs border-t-2 border-light-primary text-light-on-secondary">
+          <span class="material-symbols-outlined text-[22px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+          <span class="text-small font-semibold">Akun</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Full-Screen Bottom Sheet: Tambah Alamat -->
+    <section id="address-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden class="fixed inset-0 z-50 bg-light-background flex flex-col">
+      <header class="bg-light-secondary text-light-on-secondary border-b border-dark-border px-sm py-xs flex items-center justify-between gap-xs">
+        <button type="button" id="close-address-sheet" aria-label="Tutup form alamat" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-md text-light-on-secondary hover:bg-dark-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+        <h2 id="sheet-title" class="font-h2 text-h2 text-light-on-secondary flex-1 truncate">Tambah Alamat</h2>
+      </header>
+
+      <form class="flex-1 overflow-y-auto px-md py-md flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <label for="m-addr-name" class="text-body-mobile font-semibold text-light-secondary">Nama Penerima</label>
+          <input id="m-addr-name" type="text" value="Raka Pratama" class="w-full h-[44px] px-sm rounded-sm bg-light-background border border-light-border text-body-mobile text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="m-addr-phone" class="text-body-mobile font-semibold text-light-secondary">No. Kontak</label>
+          <input id="m-addr-phone" type="tel" value="0812-3456-7890" class="w-full h-[44px] px-sm rounded-sm bg-light-background border border-light-border font-mono text-mono-code text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="m-addr-full" class="text-body-mobile font-semibold text-light-secondary">Alamat Lengkap</label>
+          <textarea id="m-addr-full" rows="3" class="w-full p-sm rounded-sm bg-light-background border border-light-border text-body-mobile text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">Jl. Melati No. 12, Semarang Tengah</textarea>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="m-addr-city" class="text-body-mobile font-semibold text-light-secondary">Kota</label>
+          <input id="m-addr-city" type="text" value="Kota Semarang" class="w-full h-[44px] px-sm rounded-sm bg-light-background border border-light-border text-body-mobile text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="m-addr-zone" class="text-body-mobile font-semibold text-light-secondary">Zona</label>
+          <select id="m-addr-zone" class="w-full h-[44px] px-sm rounded-sm bg-light-background border border-light-border text-body-mobile text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <option value="A" selected>Zona A (Semarang Kota)</option>
+            <option value="B">Zona B (Semarang Raya)</option>
+            <option value="C">Zona C (Luar Kota)</option>
+          </select>
+        </div>
+
+        <label for="m-addr-default" class="inline-flex items-center gap-sm min-h-[44px]">
+          <input id="m-addr-default" type="checkbox" class="w-5 h-5 rounded-sm border-light-border text-light-primary focus:ring-light-primary">
+          <span class="text-body-mobile font-medium text-light-secondary">Jadikan alamat default</span>
+        </label>
+      </form>
+
+      <footer class="sticky bottom-0 bg-light-background border-t border-light-border px-md py-sm">
+        <button type="button" id="save-address-sheet" class="w-full min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-body text-body-mobile font-semibold hover:opacity-95">
+          Simpan
+        </button>
+      </footer>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('open-address-sheet');
+      var closeBtn = document.getElementById('close-address-sheet');
+      var saveBtn = document.getElementById('save-address-sheet');
+      var sheet = document.getElementById('address-sheet');
+      if (openBtn && sheet) {
+        openBtn.addEventListener('click', function () { sheet.hidden = false; });
+      }
+      if (closeBtn && sheet) {
+        closeBtn.addEventListener('click', function () { sheet.hidden = true; });
+      }
+      if (saveBtn && sheet) {
+        saveBtn.addEventListener('click', function () { sheet.hidden = true; });
+      }
+    })();
+  </script>
+
+
+</body></html>

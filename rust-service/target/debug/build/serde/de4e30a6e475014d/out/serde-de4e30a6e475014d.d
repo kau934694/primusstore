@@ -1,0 +1,14 @@
+D:\laragon\www\primus store\rust-service\target\debug\build\serde/de4e30a6e475014d\out\serde-de4e30a6e475014d.d: C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs D:\laragon\www\primus\ store\rust-service\target\debug\build\serde/7231528373aa802b\out/private.rs
+
+D:\laragon\www\primus store\rust-service\target\debug\build\serde/de4e30a6e475014d\out\libserde-de4e30a6e475014d.rlib: C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs D:\laragon\www\primus\ store\rust-service\target\debug\build\serde/7231528373aa802b\out/private.rs
+
+D:\laragon\www\primus store\rust-service\target\debug\build\serde/de4e30a6e475014d\out\libserde-de4e30a6e475014d.rmeta: C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs D:\laragon\www\primus\ store\rust-service\target\debug\build\serde/7231528373aa802b\out/private.rs
+
+C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs:
+C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs:
+C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs:
+C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs:
+C:\Users\sabit\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs:
+D:\laragon\www\primus\ store\rust-service\target\debug\build\serde/7231528373aa802b\out/private.rs:
+
+# env-dep:OUT_DIR=D:\\laragon\\www\\primus store\\rust-service\\target\\debug\\build\\serde/7231528373aa802b\\out

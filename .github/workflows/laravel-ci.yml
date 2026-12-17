@@ -1,0 +1,28 @@
+name: Laravel CI
+
+on:
+  push:
+    paths:
+      - 'laravel-api/**'
+  pull_request:
+    paths:
+      - 'laravel-api/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: laravel-api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: dom, curl, mbstring, zip
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-interaction
+      - name: Static analysis (Pint/PSR-12)
+        run: ./vendor/bin/pint --test
+      - name: Run tests
+        run: php artisan test

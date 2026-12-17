@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "kontrak_rust_version": "1.0.0",
+  "description": "Kontrak request/response antara Laravel (Laravel-api) dan Rust service. Satu sumber (R3). Di-test dua sisi: rust-service/tests/contract/ + laravel-api/tests/Unit/Contract/. Perubahan skema = breaking -> naik minor version.",
+  "endpoints": [
+    {
+      "name": "search",
+      "description": "SearchSvc: pencarian produk + filter (S-RS-02, KPI O4/O7). Fallback ke FULLTEXT MySQL bila Rust down.",
+      "method": "POST",
+      "path": "/search",
+      "timeout_ms": 300,
+      "request": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": { "type": "string", "description": "Keyword FULLTEXT (nama, deskripsi, tag)" },
+          "category": { "type": "integer", "description": "ID kategori" },
+          "difficulty": { "type": "string", "description": "Tag difficulty (tag type=difficulty)" },
+          "material": { "type": "string", "description": "Tag material (tag type=material)" },
+          "min_price": { "type": "integer", "description": "Harga minimum (Rp, A1 integer)" },
+          "max_price": { "type": "integer" },
+          "in_stock": { "type": "boolean" },
+          "page": { "type": "integer", "default": 1 },
+          "per_page": { "type": "integer", "default": 24 }
+        },
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "integer" },
+                "name": { "type": "string" },
+                "price": { "type": "integer" },
+                "weight_grams": { "type": "integer" },
+                "category_id": { "type": "integer" },
+                "in_stock": { "type": "boolean" }
+              }
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": { "type": "integer" },
+              "page": { "type": "integer" },
+              "per_page": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "payment_webhook",
+      "description": "Payment webhook RCON receiver (S-RS-04). Idempotent (dedup by reference), retry queue (R2).",
+      "method": "POST",
+      "path": "/webhook/payment",
+      "request": {
+        "type": "object",
+        "properties": {
+          "order_no": { "type": "string" },
+          "amount": { "type": "integer" },
+          "reference": { "type": "string", "description": "Dedup key (idempotent, R2)" },
+          "verified_by": { "type": "string" }
+        },
+        "required": ["order_no", "amount", "reference"]
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "enum": ["accepted", "duplicate", "rejected"] }
+        }
+      }
+    }
+  ],
+  "service": {
+    "host": "127.0.0.1",
+    "port_env": "PORT_RUST",
+    "default_port": 8081,
+    "description": "HTTP lokal, hanya Laravel yang boleh panggil (A5). Tidak expose publik.",
+    "auth": "HMAC service key di header X-Service-Key (Rust hanya verifikasi key, bukan user)"
+  },
+  "error": {
+    "type": "object",
+    "properties": {
+      "code": { "type": "string" },
+      "message": { "type": "string" }
+    }
+  }
+}

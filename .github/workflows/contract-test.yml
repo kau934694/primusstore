@@ -1,0 +1,29 @@
+name: Contract Test (Rust ↔ Laravel)
+
+# R3: kontrak-rust.json di-test dua sisi — Rust (serde) & Laravel (schema).
+# Jalankan setelah laravel-ci & rust-ci (bergantung ke keduanya).
+
+on:
+  push:
+    paths:
+      - 'docs/kontrak-rust.json'
+      - 'rust-service/**'
+      - 'laravel-api/**'
+  pull_request:
+    paths:
+      - 'docs/kontrak-rust.json'
+      - 'rust-service/**'
+      - 'laravel-api/**'
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON schema
+        run: |
+          echo "Validating docs/kontrak-rust.json..."
+          node -e "JSON.parse(require('fs').readFileSync('docs/kontrak-rust.json', 'utf8')); console.log('kontrak-rust.json valid')"
+      - name: Check Rust contracts mirror
+        working-directory: rust-service
+        run: cargo test contract

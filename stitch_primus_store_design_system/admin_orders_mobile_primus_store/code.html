@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Admin (Mobile) — Primus Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'destructive': '#991B1B',
+        'on-destructive': '#FFFFFF',
+        'badge-info-bg': '#DBEAFE',
+        'badge-info-text': '#1D4ED8',
+        'badge-warning-bg': '#FEF3C7',
+        'badge-warning-text': '#B45309',
+        'badge-success-bg': '#DCFCE7',
+        'badge-success-text': '#166534',
+        'badge-error-bg': '#FEE2E2',
+        'badge-error-text': '#991B1B',
+        'admin-bg': '#F8FAFC',
+        'admin-surface': '#F1F5F9',
+        'admin-border': '#E2E8F0',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F2447',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1E293B',
+        'light-surface': '#EEF2F8',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#DBE3EE',
+        'light-icon': '#94A3B8',
+        'dark-primary': '#C9660A',
+        'dark-on-primary': '#0F1725',
+        'dark-secondary': '#16325C',
+        'dark-on-secondary': '#E2E8F0',
+        'dark-background': '#0F1725',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#151E2E',
+        'dark-on-surface': '#E2E8F0',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#223047',
+        'dark-icon': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-mobile': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-price': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+    .card-shadow { box-shadow: 0 1px 2px rgba(15, 36, 71, 0.06); }
+    .sheet-shadow { box-shadow: 0 12px 32px rgba(15, 36, 71, 0.14); }
+    .row-late { box-shadow: inset 3px 0 0 #991B1B; }
+  </style>
+</head>
+<body class="bg-admin-bg text-light-on-background font-body antialiased">
+
+  <div class="min-h-[884px] w-full flex flex-col bg-admin-bg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-secondary text-light-on-secondary border-b border-dark-border px-md py-xs flex items-center justify-between gap-xs">
+      <div class="flex items-center gap-xs">
+        <button id="open-drawer-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-drawer" class="min-w-[44px] min-h-[44px] rounded-md text-light-on-secondary inline-flex items-center justify-center hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+          <h1 data-design-text-token="h2" class="font-h2 text-h2 text-light-on-secondary">Order</h1>
+        </div>
+      </div>
+
+      <button type="button" aria-label="Notifikasi" class="relative min-w-[44px] min-h-[44px] rounded-md text-light-on-secondary inline-flex items-center justify-center hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+        <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <!-- Slide-over Navy Navigation Drawer -->
+    <div id="mobile-drawer-backdrop" hidden class="fixed inset-0 z-40 bg-light-secondary/60 flex">
+      <aside id="mobile-nav-drawer" aria-label="Menu Navigasi Admin" style="width: 280px;" class="min-h-[884px] bg-light-secondary text-light-on-secondary flex flex-col border-r border-dark-border sheet-shadow" data-stitch-vh="min-h-[884px]===min-h-screen">
+        <div class="px-md py-sm border-b border-dark-border flex items-center justify-between gap-xs">
+          <div class="flex items-center gap-xs">
+            <svg class="w-7 h-7 text-light-on-secondary shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="3" y="3" width="22" height="22" rx="4"></rect>
+              <line x1="10.5" y1="3" x2="10.5" y2="25"></line>
+              <line x1="17.5" y1="3" x2="17.5" y2="25"></line>
+              <line x1="3" y1="10.5" x2="25" y2="10.5"></line>
+              <line x1="3" y1="17.5" x2="25" y2="17.5"></line>
+              <circle cx="21" cy="7" r="2" fill="#B45309" stroke="none"></circle>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-h3 text-h3 text-light-on-secondary tracking-tight">Primus Store</span>
+              <span class="font-small text-small text-dark-on-surface-muted">Admin Panel</span>
+            </div>
+          </div>
+          <button id="close-drawer-btn" type="button" aria-label="Tutup menu navigasi" class="min-w-[44px] min-h-[44px] rounded-md text-light-on-secondary inline-flex items-center justify-center hover:bg-dark-secondary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="flex-1 py-sm flex flex-col gap-1 overflow-y-auto">
+          <a href="#dashboard" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="font-body-mobile text-body-mobile">Dashboard</span>
+          </a>
+          <a href="#produk" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">extension</span>
+            <span class="font-body-mobile text-body-mobile">Produk</span>
+          </a>
+          <a href="#kategori" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">category</span>
+            <span class="font-body-mobile text-body-mobile">Kategori</span>
+          </a>
+          <a href="#order" class="relative min-h-[44px] px-lg flex items-center gap-sm bg-dark-secondary text-light-on-secondary font-semibold">
+            <span class="absolute left-0 top-0 bottom-0 w-1 bg-light-primary" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">receipt_long</span>
+            <span class="font-body-mobile text-body-mobile font-semibold">Order</span>
+          </a>
+          <a href="#user" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">group</span>
+            <span class="font-body-mobile text-body-mobile">User</span>
+          </a>
+          <a href="#voucher" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">confirmation_number</span>
+            <span class="font-body-mobile text-body-mobile">Voucher</span>
+          </a>
+          <a href="#laporan" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">bar_chart</span>
+            <span class="font-body-mobile text-body-mobile">Laporan Penjualan</span>
+          </a>
+          <a href="#pengaturan" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+            <span class="font-body-mobile text-body-mobile">Pengaturan</span>
+          </a>
+          <a href="#audit-log" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+            <span class="font-body-mobile text-body-mobile">Audit Log</span>
+          </a>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- Main Content -->
+    <main class="w-full p-md flex flex-col gap-md">
+
+      <!-- Search + Filter Bottom-Sheet Trigger -->
+      <section aria-label="Pencarian dan Filter" class="flex items-center gap-xs">
+        <div class="relative flex-1 flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-light-icon absolute left-sm pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" aria-label="Cari nomor order" placeholder="Cari #PRM-..." class="w-full h-[44px] pl-10 pr-sm rounded-sm border border-admin-border bg-white font-mono text-mono-code text-light-on-background placeholder:text-light-icon focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+        </div>
+        <button id="open-filter-btn" type="button" class="min-h-[44px] px-sm rounded-md border border-light-secondary bg-white text-light-secondary inline-flex items-center gap-1.5 hover:bg-admin-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+          <span class="font-body text-body font-semibold">Filter</span>
+        </button>
+      </section>
+
+      <!-- Horizontal Status Chips (Rounded-sm 6px, NOT pills) -->
+      <nav aria-label="Status Order" class="flex items-center gap-xs overflow-x-auto pb-1">
+        <button type="button" aria-current="page" class="min-h-[44px] px-sm rounded-sm bg-light-secondary text-light-on-secondary font-body text-body font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <span>Semua</span>
+          <span class="font-mono text-mono-code tabular-nums">120</span>
+        </button>
+        <button type="button" class="min-h-[44px] px-sm rounded-sm bg-white border border-admin-border text-light-secondary font-body text-body font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <span>Baru</span>
+          <span class="px-1.5 py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text font-mono text-mono-code tabular-nums">18</span>
+        </button>
+        <button type="button" class="min-h-[44px] px-sm rounded-sm bg-white border border-admin-border text-light-secondary font-body text-body font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <span>Diproses</span>
+          <span class="px-1.5 py-0.5 rounded-sm bg-badge-warning-bg text-badge-warning-text font-mono text-mono-code tabular-nums">9</span>
+        </button>
+        <button type="button" class="min-h-[44px] px-sm rounded-sm bg-white border border-admin-border text-light-secondary font-body text-body font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <span>Siap-pickup</span>
+          <span class="px-1.5 py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-mono text-mono-code tabular-nums">6</span>
+        </button>
+        <button type="button" class="min-h-[44px] px-sm rounded-sm bg-white border border-admin-border text-light-secondary font-body text-body font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <span>Dikirim</span>
+          <span class="px-1.5 py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text font-mono text-mono-code tabular-nums">21</span>
+        </button>
+        <button type="button" class="min-h-[44px] px-sm rounded-sm bg-white border border-admin-border text-light-secondary font-body text-body font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <span>Diterima</span>
+          <span class="px-1.5 py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-mono text-mono-code tabular-nums">60</span>
+        </button>
+      </nav>
+
+      <!-- Order Cards -->
+      <section aria-label="Daftar Order" class="flex flex-col gap-sm">
+
+        <!-- Card 1: Late-SLA Row -->
+        <article class="bg-badge-error-bg/40 border border-destructive/30 rounded-md p-md card-shadow row-late flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-xs pb-xs border-b border-destructive/20">
+            <div class="flex items-center gap-xs">
+              <span class="font-mono text-mono-code font-semibold text-light-secondary tabular-nums">#PRM-0042</span>
+              <span class="font-small text-small text-light-on-surface-muted">14:10</span>
+            </div>
+            <span class="inline-flex items-center gap-1 font-mono text-mono-code font-semibold text-destructive tabular-nums">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+              Telat +04:20
+            </span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-xs">
+            <div class="flex flex-col">
+              <span class="font-body-mobile text-body-mobile font-semibold text-light-secondary">Dimas Wijaya</span>
+              <span class="font-small text-small text-light-on-surface-muted">2 item · QRIS</span>
+            </div>
+            <span class="font-mono text-mono-price text-light-secondary tabular-nums">Rp295.000</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-xs">
+            <span class="px-xs py-0.5 rounded-sm bg-badge-warning-bg text-badge-warning-text font-small text-small font-semibold">Pending</span>
+            <span class="px-xs py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text font-small text-small font-semibold">Baru</span>
+          </div>
+
+          <button type="button" class="w-full min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-body text-body font-semibold hover:opacity-90">
+            Verifikasi
+          </button>
+        </article>
+
+        <!-- Card 2: Transfer Auto-verified -->
+        <article class="bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-xs pb-xs border-b border-admin-border">
+            <div class="flex items-center gap-xs">
+              <span class="font-mono text-mono-code font-semibold text-light-secondary tabular-nums">#PRM-0041</span>
+              <span class="font-small text-small text-light-on-surface-muted">13:45</span>
+            </div>
+            <span class="font-mono text-mono-code font-semibold text-badge-warning-text tabular-nums">SLA 06:15</span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-xs">
+            <div class="flex flex-col">
+              <span class="font-body-mobile text-body-mobile font-semibold text-light-secondary">Siti Rahmawati</span>
+              <span class="font-small text-small text-light-on-surface-muted">1 item · Transfer Bank</span>
+            </div>
+            <span class="font-mono text-mono-price text-light-secondary tabular-nums">Rp149.000</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-xs">
+            <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Terverifikasi otomatis (API)</span>
+            <span class="px-xs py-0.5 rounded-sm bg-badge-warning-bg text-badge-warning-text font-small text-small font-semibold">Diproses</span>
+          </div>
+
+          <button type="button" class="w-full min-h-[44px] rounded-md border border-light-secondary bg-white text-light-secondary font-body text-body font-semibold hover:bg-admin-surface">
+            Proses
+          </button>
+        </article>
+
+        <!-- Card 3: API Verification Failed -->
+        <article class="bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-xs pb-xs border-b border-admin-border">
+            <div class="flex items-center gap-xs">
+              <span class="font-mono text-mono-code font-semibold text-light-secondary tabular-nums">#PRM-0040</span>
+              <span class="font-small text-small text-light-on-surface-muted">13:12</span>
+            </div>
+            <span class="font-mono text-mono-code text-light-on-surface-muted tabular-nums">SLA 18:40</span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-xs">
+            <div class="flex flex-col">
+              <span class="font-body-mobile text-body-mobile font-semibold text-light-secondary">Budi Santoso</span>
+              <span class="font-small text-small text-light-on-surface-muted">3 item · Transfer Bank</span>
+            </div>
+            <span class="font-mono text-mono-price text-light-secondary tabular-nums">Rp485.000</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-xs">
+            <span class="px-xs py-0.5 rounded-sm bg-badge-warning-bg text-badge-warning-text font-small text-small font-semibold">Verifikasi API gagal — cek manual</span>
+            <span class="px-xs py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text font-small text-small font-semibold">Baru</span>
+          </div>
+
+          <button type="button" class="w-full min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-body text-body font-semibold hover:opacity-90">
+            Verifikasi
+          </button>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Bottom Sheet: Filters -->
+    <div id="filter-sheet-backdrop" hidden class="fixed inset-0 z-50 bg-light-secondary/60 flex items-end">
+      <section role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title" class="w-full bg-white border-t border-admin-border rounded-t-lg p-lg sheet-shadow flex flex-col gap-md">
+        <header class="flex items-center justify-between pb-xs border-b border-admin-border">
+          <h2 id="filter-sheet-title" class="font-h2 text-h2 text-light-secondary">Filter Order</h2>
+          <button id="close-filter-btn" type="button" aria-label="Tutup filter" class="min-w-[44px] min-h-[44px] rounded-md text-light-on-surface-muted inline-flex items-center justify-center hover:bg-admin-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <form class="flex flex-col gap-sm" onsubmit="return false;">
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-body font-semibold text-light-secondary">Rentang Tanggal</span>
+            <input type="text" value="01 Des – 16 Des 2026" class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white text-body-mobile">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-body font-semibold text-light-secondary">Status Pembayaran</span>
+            <select class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white text-body-mobile">
+              <option selected>Semua</option>
+              <option>Pending</option>
+              <option>Lunas</option>
+              <option>Refund</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-body font-semibold text-light-secondary">Metode Pembayaran</span>
+            <select class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white text-body-mobile">
+              <option selected>Semua</option>
+              <option>QRIS</option>
+              <option>Transfer Bank</option>
+              <option>COD</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-body font-semibold text-light-secondary">Pengiriman</span>
+            <select class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white text-body-mobile">
+              <option selected>Primus Send</option>
+              <option>Ambil di Toko</option>
+            </select>
+          </label>
+
+          <div class="flex items-center gap-sm pt-xs">
+            <button id="reset-filter-btn" type="button" class="flex-1 min-h-[44px] rounded-md border border-light-secondary bg-white text-light-secondary font-body text-body font-semibold">
+              Reset
+            </button>
+            <button id="apply-filter-btn" type="button" class="flex-1 min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-body text-body font-semibold">
+              Terapkan
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var openDrawerBtn = document.getElementById('open-drawer-btn');
+      var closeDrawerBtn = document.getElementById('close-drawer-btn');
+      var drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+      if (openDrawerBtn && closeDrawerBtn && drawerBackdrop) {
+        openDrawerBtn.addEventListener('click', function () {
+          drawerBackdrop.hidden = false;
+          openDrawerBtn.setAttribute('aria-expanded', 'true');
+        });
+        closeDrawerBtn.addEventListener('click', function () {
+          drawerBackdrop.hidden = true;
+          openDrawerBtn.setAttribute('aria-expanded', 'false');
+        });
+        drawerBackdrop.addEventListener('click', function (e) {
+          if (e.target === drawerBackdrop) {
+            drawerBackdrop.hidden = true;
+            openDrawerBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var openFilterBtn = document.getElementById('open-filter-btn');
+      var closeFilterBtn = document.getElementById('close-filter-btn');
+      var applyFilterBtn = document.getElementById('apply-filter-btn');
+      var filterBackdrop = document.getElementById('filter-sheet-backdrop');
+      if (openFilterBtn && filterBackdrop) {
+        openFilterBtn.addEventListener('click', function () { filterBackdrop.hidden = false; });
+        if (closeFilterBtn) closeFilterBtn.addEventListener('click', function () { filterBackdrop.hidden = true; });
+        if (applyFilterBtn) applyFilterBtn.addEventListener('click', function () { filterBackdrop.hidden = true; });
+        filterBackdrop.addEventListener('click', function (e) {
+          if (e.target === filterBackdrop) filterBackdrop.hidden = true;
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

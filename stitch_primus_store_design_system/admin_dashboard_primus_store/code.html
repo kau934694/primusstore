@@ -1,0 +1,658 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Primus Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'destructive': '#991B1B',
+        'on-destructive': '#FFFFFF',
+        'badge-info-bg': '#DBEAFE',
+        'badge-info-text': '#1D4ED8',
+        'badge-warning-bg': '#FEF3C7',
+        'badge-warning-text': '#B45309',
+        'badge-success-bg': '#DCFCE7',
+        'badge-success-text': '#166534',
+        'badge-error-bg': '#FEE2E2',
+        'badge-error-text': '#991B1B',
+        'admin-bg': '#F8FAFC',
+        'admin-surface': '#F1F5F9',
+        'admin-border': '#E2E8F0',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F2447',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1E293B',
+        'light-surface': '#EEF2F8',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#DBE3EE',
+        'light-icon': '#94A3B8',
+        'dark-primary': '#C9660A',
+        'dark-on-primary': '#0F1725',
+        'dark-secondary': '#16325C',
+        'dark-on-secondary': '#E2E8F0',
+        'dark-background': '#0F1725',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#151E2E',
+        'dark-on-surface': '#E2E8F0',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#223047',
+        'dark-icon': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-mobile': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-price': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-shadow { box-shadow: 0 1px 2px rgba(15, 36, 71, 0.06); }
+  </style>
+</head>
+<body class="bg-admin-bg text-light-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] w-full flex bg-admin-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navy Sidebar (260px) -->
+    <aside style="width: 260px;" class="shrink-0 min-h-[1024px] bg-light-secondary text-light-on-secondary flex flex-col border-r border-dark-border" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Brand Header -->
+      <div class="px-lg py-md border-b border-dark-border flex items-center justify-between gap-xs">
+        <div class="flex items-center gap-xs">
+          <svg class="w-7 h-7 text-light-on-secondary shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="3" y="3" width="22" height="22" rx="4"></rect>
+            <line x1="10.5" y1="3" x2="10.5" y2="25"></line>
+            <line x1="17.5" y1="3" x2="17.5" y2="25"></line>
+            <line x1="3" y1="10.5" x2="25" y2="10.5"></line>
+            <line x1="3" y1="17.5" x2="25" y2="17.5"></line>
+            <circle cx="21" cy="7" r="2" fill="#B45309" stroke="none"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="h3" class="font-h3 text-h3 text-light-on-secondary tracking-tight">Primus Store</span>
+            <span data-design-text-token="small" class="font-small text-small text-dark-on-surface-muted">Admin Panel</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav aria-label="Navigasi Admin" class="flex-1 py-md flex flex-col gap-1">
+        <!-- Active: Dashboard with copper bar at left edge -->
+        <a href="#dashboard" class="relative min-h-[44px] px-lg flex items-center gap-sm bg-dark-secondary text-light-on-secondary font-semibold transition-colors duration-state-change">
+          <span class="absolute left-0 top-0 bottom-0 w-1 bg-light-primary" aria-hidden="true"></span>
+          <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body" class="font-body text-body font-semibold">Dashboard</span>
+          <span class="ml-auto w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+        </a>
+
+        <a href="#produk" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">extension</span>
+          <span data-design-text-token="body" class="font-body text-body">Produk</span>
+        </a>
+
+        <a href="#kategori" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">category</span>
+          <span data-design-text-token="body" class="font-body text-body">Kategori</span>
+        </a>
+
+        <a href="#order" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="body" class="font-body text-body">Order</span>
+        </a>
+
+        <a href="#user" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">group</span>
+          <span data-design-text-token="body" class="font-body text-body">User</span>
+        </a>
+
+        <a href="#voucher" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">confirmation_number</span>
+          <span data-design-text-token="body" class="font-body text-body">Voucher</span>
+        </a>
+
+        <a href="#laporan" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="body" class="font-body text-body">Laporan Penjualan</span>
+        </a>
+
+        <a href="#pengaturan" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+          <span data-design-text-token="body" class="font-body text-body">Pengaturan</span>
+        </a>
+
+        <a href="#audit-log" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary hover:bg-dark-secondary/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+          <span data-design-text-token="body" class="font-body text-body">Audit Log</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="px-lg py-md border-t border-dark-border flex items-center gap-xs">
+        <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted shrink-0" aria-hidden="true">local_shipping</span>
+        <span data-design-text-token="small" class="font-small text-small text-dark-on-surface-muted">Kurir: Primus Send</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Bar -->
+      <header class="bg-white border-b border-admin-border px-lg py-sm flex items-center justify-between gap-md">
+        <div class="flex items-center gap-xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+          <h1 data-design-text-token="h1" class="font-h1 text-h1 text-light-secondary">Dashboard</h1>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <!-- Period Filter Dropdown -->
+          <label class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">calendar_today</span>
+            <select aria-label="Filter periode" class="h-[44px] pl-sm pr-xl rounded-sm border border-admin-border bg-admin-bg font-body text-body text-light-on-background focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30">
+              <option selected>30 hari terakhir</option>
+              <option>7 hari terakhir</option>
+              <option>Hari ini</option>
+            </select>
+          </label>
+
+          <!-- Notification Bell with visible label -->
+          <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary inline-flex items-center gap-xs hover:bg-admin-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="body" class="font-body text-body font-semibold">Notifikasi</span>
+            <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+          </button>
+
+          <!-- Admin Avatar -->
+          <div class="flex items-center gap-xs pl-xs border-l border-admin-border">
+            <div class="w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center font-mono text-mono-code font-semibold shrink-0" aria-hidden="true">
+              RA
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="body" class="font-body text-body font-semibold text-light-secondary">Raka Pratama</span>
+              <span data-design-text-token="small" class="font-small text-small text-light-on-surface-muted">Kepala Operasional</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Container (1280px max width, 12-col grid, 24px gutter) -->
+      <main style="max-width: 1280px;" class="w-full mx-auto p-lg flex flex-col gap-lg">
+
+        <!-- Row 1: 4 KPI Cards -->
+        <section aria-label="Ringkasan Metrik Utama" class="grid grid-cols-12 gap-lg">
+          <!-- KPI 1: Omzet Hari Ini -->
+          <article data-component-id="card-kpi-omzet" data-component-type="card" data-component-variant="elevated" class="col-span-3 bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-xs">
+              <span data-design-text-token="small" class="font-small text-small font-semibold text-light-on-surface-muted">Omzet Hari Ini</span>
+              <span class="inline-flex items-center px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text">
+                <span data-design-text-token="small" class="font-small text-small font-semibold">+12%</span>
+              </span>
+            </div>
+            <span data-design-text-token="mono-kpi" class="font-mono text-mono-kpi text-light-secondary tabular-nums">Rp4.250.000</span>
+          </article>
+
+          <!-- KPI 2: Order Baru -->
+          <article data-component-id="card-kpi-order" data-component-type="card" data-component-variant="elevated" class="col-span-3 bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-xs">
+              <span data-design-text-token="small" class="font-small text-small font-semibold text-light-on-surface-muted">Order Baru</span>
+              <span class="inline-flex items-center px-xs py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text">
+                <span data-design-text-token="small" class="font-small text-small font-semibold">Baru</span>
+              </span>
+            </div>
+            <span data-design-text-token="mono-kpi" class="font-mono text-mono-kpi text-light-secondary tabular-nums">18</span>
+          </article>
+
+          <!-- KPI 3: Margin Bulan Ini -->
+          <article data-component-id="card-kpi-margin" data-component-type="card" data-component-variant="elevated" class="col-span-3 bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-xs">
+              <span data-design-text-token="small" class="font-small text-small font-semibold text-light-on-surface-muted">Margin Bulan Ini</span>
+              <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+            </div>
+            <span data-design-text-token="mono-kpi" class="font-mono text-mono-kpi text-light-secondary tabular-nums">Rp18.400.000</span>
+          </article>
+
+          <!-- KPI 4: Order Telat SLA (Amber warning) -->
+          <article data-component-id="card-kpi-sla" data-component-type="card" data-component-variant="elevated" class="col-span-3 bg-badge-warning-bg/50 border border-light-primary/40 rounded-md p-md card-shadow flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-xs">
+              <span data-design-text-token="small" class="font-small text-small font-semibold text-badge-warning-text">Order Telat SLA</span>
+              <span class="inline-flex items-center gap-1 px-xs py-0.5 rounded-sm bg-badge-warning-bg text-badge-warning-text">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                <span data-design-text-token="small" class="font-small text-small font-semibold">Perlu Cek</span>
+              </span>
+            </div>
+            <span data-design-text-token="mono-kpi" class="font-mono text-mono-kpi text-badge-warning-text tabular-nums">2</span>
+          </article>
+        </section>
+
+        <!-- Row 2: Line Chart (8 col) + Status Order (4 col) -->
+        <section class="grid grid-cols-12 gap-lg">
+          <!-- Left 8 col: Line Chart "Omzet 30 Hari" -->
+          <article class="col-span-8 bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm pb-xs border-b border-admin-border">
+              <div class="flex items-center gap-xs">
+                <h2 data-design-text-token="h2" class="font-h2 text-h2 text-light-secondary">Omzet 30 Hari</h2>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="inline-flex items-center gap-1.5 font-small text-small text-light-on-surface-muted">
+                  <span class="w-2.5 h-0.5 bg-light-secondary inline-block" aria-hidden="true"></span>
+                  Harian
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-small text-small text-light-primary font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-light-primary inline-block" aria-hidden="true"></span>
+                  Hari ini: Rp4.250.000
+                </span>
+              </div>
+            </header>
+
+            <!-- Technical SVG Line Chart (no gradients) -->
+            <div class="w-full">
+              <svg viewBox="0 0 760 220" class="w-full h-auto" role="img" aria-label="Grafik garis omzet 30 hari terakhir">
+                <!-- Horizontal blueprint grid hairlines -->
+                <line x1="64" y1="20" x2="740" y2="20" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="64" y1="65" x2="740" y2="65" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="64" y1="110" x2="740" y2="110" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="64" y1="155" x2="740" y2="155" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="64" y1="190" x2="740" y2="190" stroke="#CBD5E1" stroke-width="1"></line>
+
+                <!-- Y-axis Mono Labels -->
+                <text x="56" y="24" text-anchor="end" fill="#475569" font-family="JetBrains Mono" font-size="11">Rp6jt</text>
+                <text x="56" y="69" text-anchor="end" fill="#475569" font-family="JetBrains Mono" font-size="11">Rp4,5jt</text>
+                <text x="56" y="114" text-anchor="end" fill="#475569" font-family="JetBrains Mono" font-size="11">Rp3jt</text>
+                <text x="56" y="159" text-anchor="end" fill="#475569" font-family="JetBrains Mono" font-size="11">Rp1,5jt</text>
+                <text x="56" y="194" text-anchor="end" fill="#475569" font-family="JetBrains Mono" font-size="11">Rp0</text>
+
+                <!-- Polyline in Navy #0F2447 -->
+                <polyline fill="none" stroke="#0F2447" stroke-width="2.25" stroke-linejoin="round" points="76,142 99,135 122,124 145,130 168,112 191,118 214,96 237,104 260,88 283,92 306,108 329,95 352,82 375,86 398,74 421,90 444,79 467,68 490,76 513,62 536,70 559,58 582,66 605,54 628,60 651,48 674,56 697,44 728,52"></polyline>
+
+                <!-- Today Copper Highlight -->
+                <line x1="728" y1="20" x2="728" y2="190" stroke="#B45309" stroke-width="1" stroke-dasharray="3 3"></line>
+                <circle cx="728" cy="52" r="5" fill="#B45309" stroke="#FFFFFF" stroke-width="2"></circle>
+
+                <!-- X-axis Labels -->
+                <text x="76" y="210" text-anchor="middle" fill="#475569" font-family="JetBrains Mono" font-size="11">17 Nov</text>
+                <text x="237" y="210" text-anchor="middle" fill="#475569" font-family="JetBrains Mono" font-size="11">24 Nov</text>
+                <text x="398" y="210" text-anchor="middle" fill="#475569" font-family="JetBrains Mono" font-size="11">01 Des</text>
+                <text x="559" y="210" text-anchor="middle" fill="#475569" font-family="JetBrains Mono" font-size="11">08 Des</text>
+                <text x="728" y="210" text-anchor="end" fill="#B45309" font-family="JetBrains Mono" font-size="11" font-weight="600">Hari ini</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Right 4 col: Status Order Stacked Bar + Breakdown -->
+          <article class="col-span-4 bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm pb-xs border-b border-admin-border">
+              <h2 data-design-text-token="h2" class="font-h2 text-h2 text-light-secondary">Status Order</h2>
+              <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-on-surface-muted tabular-nums">Total: 184</span>
+            </header>
+
+            <!-- Stacked Bar -->
+            <div class="w-full h-5 rounded-sm overflow-hidden flex border border-admin-border" role="img" aria-label="Distribusi status order">
+              <div style="width: 10%; background-color: #1D4ED8;" title="Baru: 18"></div>
+              <div style="width: 18%; background-color: #B45309;" title="Diproses: 33"></div>
+              <div style="width: 12%; background-color: #166534;" title="Siap-pickup: 22"></div>
+              <div style="width: 24%; background-color: #60A5FA;" title="Dikirim: 44"></div>
+              <div style="width: 36%; background-color: #4ADE80;" title="Diterima: 67"></div>
+            </div>
+
+            <!-- Status Breakdown List -->
+            <ul class="flex flex-col gap-sm">
+              <li class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text">
+                  <span class="w-1.5 h-1.5 rounded-full bg-badge-info-text" aria-hidden="true"></span>
+                  <span data-design-text-token="small" class="font-small text-small font-semibold">Baru</span>
+                </span>
+                <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-secondary tabular-nums">18</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded-sm bg-badge-warning-bg text-badge-warning-text">
+                  <span class="w-1.5 h-1.5 rounded-full bg-badge-warning-text" aria-hidden="true"></span>
+                  <span data-design-text-token="small" class="font-small text-small font-semibold">Diproses</span>
+                </span>
+                <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-secondary tabular-nums">33</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text">
+                  <span class="w-1.5 h-1.5 rounded-full bg-badge-success-text" aria-hidden="true"></span>
+                  <span data-design-text-token="small" class="font-small text-small font-semibold">Siap-pickup</span>
+                </span>
+                <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-secondary tabular-nums">22</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded-sm bg-badge-info-bg text-badge-info-text">
+                  <span class="w-1.5 h-1.5 rounded-full bg-badge-info-text" aria-hidden="true"></span>
+                  <span data-design-text-token="small" class="font-small text-small font-semibold">Dikirim</span>
+                </span>
+                <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-secondary tabular-nums">44</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text">
+                  <span class="w-1.5 h-1.5 rounded-full bg-badge-success-text" aria-hidden="true"></span>
+                  <span data-design-text-token="small" class="font-small text-small font-semibold">Diterima</span>
+                </span>
+                <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-secondary tabular-nums">67</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Row 3: Produk Terlaris (6 col) + Stok Rendah (6 col) -->
+        <section class="grid grid-cols-12 gap-lg">
+          <!-- Left: Horizontal Bar Chart "Produk Terlaris" (top 5) -->
+          <article class="col-span-6 bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-md">
+            <header class="flex items-center justify-between pb-xs border-b border-admin-border">
+              <h2 data-design-text-token="h2" class="font-h2 text-h2 text-light-secondary">Produk Terlaris</h2>
+              <span data-design-text-token="small" class="font-small text-small text-light-on-surface-muted">Top 5 · Unit terjual</span>
+            </header>
+
+            <div class="flex flex-col gap-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body" class="font-body text-body text-light-on-background">Speedcube 3x3 Magnetik Pro</span>
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-secondary tabular-nums">84</span>
+                </div>
+                <div class="w-full h-2.5 bg-admin-surface rounded-sm overflow-hidden">
+                  <div style="width: 92%;" class="h-full bg-light-primary"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body" class="font-body text-body text-light-on-background">Kubus Kayu Burr 6-Batang</span>
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-secondary tabular-nums">68</span>
+                </div>
+                <div class="w-full h-2.5 bg-admin-surface rounded-sm overflow-hidden">
+                  <div style="width: 74%;" class="h-full bg-light-secondary"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body" class="font-body text-body text-light-on-background">Gear Cube Mekanik 3x3</span>
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-secondary tabular-nums">51</span>
+                </div>
+                <div class="w-full h-2.5 bg-admin-surface rounded-sm overflow-hidden">
+                  <div style="width: 56%;" class="h-full bg-light-secondary"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body" class="font-body text-body text-light-on-background">Set Rakit Jam Kayu Mekanik</span>
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-secondary tabular-nums">39</span>
+                </div>
+                <div class="w-full h-2.5 bg-admin-surface rounded-sm overflow-hidden">
+                  <div style="width: 43%;" class="h-full bg-light-secondary"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body" class="font-body text-body text-light-on-background">Piramida Kayu Kunci Rahasia</span>
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-secondary tabular-nums">27</span>
+                </div>
+                <div class="w-full h-2.5 bg-admin-surface rounded-sm overflow-hidden">
+                  <div style="width: 30%;" class="h-full bg-light-secondary"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right: "Stok Rendah" list with SKU in mono and amber badges -->
+          <article class="col-span-6 bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-md">
+            <header class="flex items-center justify-between pb-xs border-b border-admin-border">
+              <h2 data-design-text-token="h2" class="font-h2 text-h2 text-light-secondary">Stok Rendah</h2>
+              <span data-design-text-token="small" class="font-small text-small text-light-on-surface-muted">Ambang batas ≤ 5 unit</span>
+            </header>
+
+            <ul class="divide-y divide-admin-border">
+              <li class="py-xs flex items-center justify-between gap-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="body" class="font-body text-body font-semibold text-light-secondary">Kubus Kayu Burr 12-Batang</span>
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-on-surface-muted tabular-nums">SKU: PRM-BRR-012</span>
+                </div>
+                <span class="inline-flex items-center px-xs py-1 rounded-sm bg-badge-warning-bg text-badge-warning-text shrink-0">
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code font-semibold tabular-nums">Sisa 2</span>
+                </span>
+              </li>
+
+              <li class="py-xs flex items-center justify-between gap-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="body" class="font-body text-body font-semibold text-light-secondary">Set Rakit Lokomotif Kayu</span>
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-on-surface-muted tabular-nums">SKU: PRM-MEC-004</span>
+                </div>
+                <span class="inline-flex items-center px-xs py-1 rounded-sm bg-badge-warning-bg text-badge-warning-text shrink-0">
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code font-semibold tabular-nums">Sisa 3</span>
+                </span>
+              </li>
+
+              <li class="py-xs flex items-center justify-between gap-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="body" class="font-body text-body font-semibold text-light-secondary">Speedcube 4x4 Kompetisi</span>
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-on-surface-muted tabular-nums">SKU: PRM-SPD-044</span>
+                </div>
+                <span class="inline-flex items-center px-xs py-1 rounded-sm bg-badge-warning-bg text-badge-warning-text shrink-0">
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code font-semibold tabular-nums">Sisa 4</span>
+                </span>
+              </li>
+
+              <li class="py-xs flex items-center justify-between gap-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="body" class="font-body text-body font-semibold text-light-secondary">Gear Ball Mekanik Anak</span>
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code text-light-on-surface-muted tabular-nums">SKU: PRM-GER-009</span>
+                </div>
+                <span class="inline-flex items-center px-xs py-1 rounded-sm bg-badge-warning-bg text-badge-warning-text shrink-0">
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code font-semibold tabular-nums">Sisa 5</span>
+                </span>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Row 4: Table "Order Perlu Tindakan" (9 col) + Small Operational Cards (3 col) -->
+        <section class="grid grid-cols-12 gap-lg items-start">
+          <!-- Table: Order Perlu Tindakan -->
+          <article class="col-span-9 bg-white border border-admin-border rounded-md card-shadow overflow-hidden">
+            <header class="px-md py-sm border-b border-admin-border flex items-center justify-between">
+              <h2 data-design-text-token="h2" class="font-h2 text-h2 text-light-secondary">Order Perlu Tindakan</h2>
+              <span data-design-text-token="small" class="font-small text-small text-light-on-surface-muted">Prioritas batas SLA 30 menit</span>
+            </header>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-admin-surface border-b border-admin-border">
+                    <th class="px-md py-sm font-small text-small font-semibold text-light-on-surface-muted">No. Order</th>
+                    <th class="px-md py-sm font-small text-small font-semibold text-light-on-surface-muted">Pelanggan</th>
+                    <th class="px-md py-sm font-small text-small font-semibold text-light-on-surface-muted text-right">Total</th>
+                    <th class="px-md py-sm font-small text-small font-semibold text-light-on-surface-muted">Pembayaran</th>
+                    <th class="px-md py-sm font-small text-small font-semibold text-light-on-surface-muted">Status</th>
+                    <th class="px-md py-sm font-small text-small font-semibold text-light-on-surface-muted">SLA</th>
+                    <th class="px-md py-sm font-small text-small font-semibold text-light-on-surface-muted text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-admin-border">
+                  <tr>
+                    <td class="px-md py-sm font-mono text-mono-code text-light-secondary tabular-nums whitespace-nowrap">#PRM-2048</td>
+                    <td class="px-md py-sm font-body text-body text-light-on-background whitespace-nowrap">Dimas Wijaya</td>
+                    <td class="px-md py-sm font-mono text-mono-code text-light-secondary text-right tabular-nums whitespace-nowrap">Rp298.000</td>
+                    <td class="px-md py-sm">
+                      <span class="inline-flex items-center px-xs py-1 rounded-sm bg-admin-surface border border-admin-border font-small text-small font-semibold text-light-secondary">QRIS</span>
+                    </td>
+                    <td class="px-md py-sm">
+                      <span class="inline-flex items-center gap-1 px-xs py-1 rounded-sm bg-badge-info-bg text-badge-info-text font-small text-small font-semibold">Baru</span>
+                    </td>
+                    <td class="px-md py-sm">
+                      <span class="inline-flex items-center gap-1 font-mono text-mono-code font-semibold text-destructive tabular-nums">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+                        08:12
+                      </span>
+                    </td>
+                    <td class="px-md py-sm text-right">
+                      <button type="button" class="min-h-[44px] px-sm rounded-md bg-light-primary text-light-on-primary font-body text-body font-semibold hover:opacity-90">
+                        Verifikasi
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="px-md py-sm font-mono text-mono-code text-light-secondary tabular-nums whitespace-nowrap">#PRM-2047</td>
+                    <td class="px-md py-sm font-body text-body text-light-on-background whitespace-nowrap">Siti Rahmawati</td>
+                    <td class="px-md py-sm font-mono text-mono-code text-light-secondary text-right tabular-nums whitespace-nowrap">Rp149.000</td>
+                    <td class="px-md py-sm">
+                      <span class="inline-flex items-center px-xs py-1 rounded-sm bg-admin-surface border border-admin-border font-small text-small font-semibold text-light-secondary whitespace-nowrap">Transfer Bank</span>
+                    </td>
+                    <td class="px-md py-sm">
+                      <span class="inline-flex items-center gap-1 px-xs py-1 rounded-sm bg-badge-warning-bg text-badge-warning-text font-small text-small font-semibold">Diproses</span>
+                    </td>
+                    <td class="px-md py-sm">
+                      <span class="inline-flex items-center gap-1 font-mono text-mono-code font-semibold text-destructive tabular-nums">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+                        04:45
+                      </span>
+                    </td>
+                    <td class="px-md py-sm text-right">
+                      <button type="button" class="min-h-[44px] px-sm rounded-md border border-light-secondary bg-transparent text-light-secondary font-body text-body font-semibold hover:bg-admin-surface">
+                        Proses
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="px-md py-sm font-mono text-mono-code text-light-secondary tabular-nums whitespace-nowrap">#PRM-2046</td>
+                    <td class="px-md py-sm font-body text-body text-light-on-background whitespace-nowrap">Andi Nugroho</td>
+                    <td class="px-md py-sm font-mono text-mono-code text-light-secondary text-right tabular-nums whitespace-nowrap">Rp435.000</td>
+                    <td class="px-md py-sm">
+                      <span class="inline-flex items-center px-xs py-1 rounded-sm bg-admin-surface border border-admin-border font-small text-small font-semibold text-light-secondary">COD</span>
+                    </td>
+                    <td class="px-md py-sm">
+                      <span class="inline-flex items-center gap-1 px-xs py-1 rounded-sm bg-badge-info-bg text-badge-info-text font-small text-small font-semibold">Baru</span>
+                    </td>
+                    <td class="px-md py-sm">
+                      <span class="inline-flex items-center gap-1 font-mono text-mono-code text-light-on-surface-muted tabular-nums">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+                        19:30
+                      </span>
+                    </td>
+                    <td class="px-md py-sm text-right">
+                      <button type="button" class="min-h-[44px] px-sm rounded-md bg-light-primary text-light-on-primary font-body text-body font-semibold hover:opacity-90">
+                        Verifikasi
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Small Operational Cards (3 col) -->
+          <div class="col-span-3 flex flex-col gap-lg">
+            <!-- Card: Tiket CS Terbuka 5 -->
+            <article class="bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="small" class="font-small text-small font-semibold text-light-on-surface-muted">Tiket CS Terbuka</span>
+                <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">support_agent</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span data-design-text-token="mono-kpi" class="font-mono text-mono-kpi text-light-secondary tabular-nums">5</span>
+                <span data-design-text-token="small" class="font-small text-small text-accent font-semibold">2 prioritas</span>
+              </div>
+            </article>
+
+            <!-- Card: Performa Kurir Primus Send -->
+            <article class="bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-sm">
+              <header class="flex items-center justify-between pb-xs border-b border-admin-border">
+                <span data-design-text-token="small" class="font-small text-small font-semibold text-light-secondary">Performa Kurir Primus Send</span>
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">local_shipping</span>
+              </header>
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-baseline justify-between">
+                  <span data-design-text-token="small" class="font-small text-small text-light-on-surface-muted">Order diantar</span>
+                  <span data-design-text-token="mono-price" class="font-mono text-mono-price text-light-secondary tabular-nums">142</span>
+                </div>
+                <div class="flex items-baseline justify-between">
+                  <span data-design-text-token="small" class="font-small text-small text-light-on-surface-muted">Rata-rata waktu</span>
+                  <span data-design-text-token="mono-code" class="font-mono text-mono-code text-badge-success-text font-semibold tabular-nums">1 hari 4 jam</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+
+
+</body></html>

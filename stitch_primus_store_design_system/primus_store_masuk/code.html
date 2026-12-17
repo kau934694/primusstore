@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primus Store — Masuk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'destructive': '#991B1B',
+        'on-destructive': '#FFFFFF',
+        'badge-info-bg': '#DBEAFE',
+        'badge-info-text': '#1D4ED8',
+        'badge-warning-bg': '#FEF3C7',
+        'badge-warning-text': '#B45309',
+        'badge-success-bg': '#DCFCE7',
+        'badge-success-text': '#166534',
+        'badge-error-bg': '#FEE2E2',
+        'badge-error-text': '#991B1B',
+        'admin-bg': '#F8FAFC',
+        'admin-surface': '#F1F5F9',
+        'admin-border': '#E2E8F0',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F2447',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1E293B',
+        'light-surface': '#EEF2F8',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#DBE3EE',
+        'light-icon': '#94A3B8',
+        'dark-primary': '#C9660A',
+        'dark-on-primary': '#0F1725',
+        'dark-secondary': '#16325C',
+        'dark-on-secondary': '#E2E8F0',
+        'dark-background': '#0F1725',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#151E2E',
+        'dark-on-surface': '#E2E8F0',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#223047',
+        'dark-icon': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-mobile': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-price': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .card-shadow { box-shadow: 0 1px 2px rgba(15, 36, 71, 0.06); }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Half (Navy #0F2447): Drafting Illustration + Headline + 3 Bullets -->
+    <section aria-label="Keunggulan akun Primus Store" class="bg-light-secondary text-light-on-secondary px-xl py-2xl flex flex-col justify-between gap-xl border-b lg:border-b-0 lg:border-r border-dark-border">
+      <div class="max-w-lg mx-auto w-full flex items-center justify-between">
+        <a href="#beranda" class="inline-flex items-center gap-sm min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <svg class="w-8 h-8 shrink-0 text-light-primary" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="4" y="6" width="18" height="18" rx="3"></rect>
+            <line x1="10" y1="6" x2="10" y2="24"></line>
+            <line x1="16" y1="6" x2="16" y2="24"></line>
+            <line x1="4" y1="12" x2="22" y2="12"></line>
+            <line x1="4" y1="18" x2="22" y2="18"></line>
+            <circle cx="25" cy="24" r="6.5" fill="#0F2447"></circle>
+            <circle cx="25" cy="24" r="2.2"></circle>
+          </svg>
+          <span class="font-h2 text-h2 text-light-on-secondary tracking-tight">Primus Store</span>
+        </a>
+        <span class="font-mono text-small text-dark-on-surface-muted uppercase tracking-wider">Crafted Tool</span>
+      </div>
+
+      <!-- Large Line-Art Speedcube & Interlocking Gears Illustration -->
+      <div class="max-w-lg mx-auto w-full flex flex-col gap-xl my-auto">
+        <div class="w-full flex items-center justify-center py-md">
+          <svg class="w-72 h-56" viewBox="0 0 320 240" fill="none" aria-hidden="true">
+            <!-- Thin Drafting Grid & Axis Lines -->
+            <line x1="16" y1="120" x2="304" y2="120" stroke="#223047" stroke-width="1" stroke-dasharray="4 4"></line>
+            <line x1="160" y1="16" x2="160" y2="224" stroke="#223047" stroke-width="1" stroke-dasharray="4 4"></line>
+            <rect x="28" y="24" width="264" height="192" rx="8" stroke="#223047" stroke-width="1"></rect>
+            <!-- Drafting Corner Ticks -->
+            <path d="M28 40 V24 H44 M276 24 H292 V40 M28 200 V216 H44 M276 216 H292 V200" stroke="#94A3B8" stroke-width="1.25"></path>
+
+            <!-- 3x3 Speedcube Wireframe (Left-Center) -->
+            <g stroke="#E2E8F0" stroke-width="1.5" stroke-linejoin="round">
+              <rect x="64" y="64" width="96" height="96" rx="6" fill="#151E2E"></rect>
+              <line x1="96" y1="64" x2="96" y2="160"></line>
+              <line x1="128" y1="64" x2="128" y2="160"></line>
+              <line x1="64" y1="96" x2="160" y2="96"></line>
+              <line x1="64" y1="128" x2="160" y2="128"></line>
+              <!-- Isometric Depth Rim -->
+              <path d="M64 64 L82 48 H178 L160 64" stroke="#94A3B8"></path>
+              <path d="M160 64 L178 48 V144 L160 160" stroke="#94A3B8"></path>
+              <line x1="114" y1="48" x2="96" y2="64" stroke="#94A3B8" stroke-width="1"></line>
+              <line x1="146" y1="48" x2="128" y2="64" stroke="#94A3B8" stroke-width="1"></line>
+            </g>
+
+            <!-- Interlocking Gear 1 (Large, Right) -->
+            <g transform="translate(214, 134)">
+              <circle cx="0" cy="0" r="42" stroke="#E2E8F0" stroke-width="1.5" fill="#151E2E"></circle>
+              <circle cx="0" cy="0" r="24" stroke="#94A3B8" stroke-width="1.25" stroke-dasharray="3 3"></circle>
+              <circle cx="0" cy="0" r="9" stroke="#C9660A" stroke-width="1.75"></circle>
+              <!-- Gear Teeth -->
+              <path d="M-5 -48 H5 V-42 H-5 Z M-5 42 H5 V48 H-5 Z M-48 -5 V5 H-42 V-5 Z M42 -5 V5 H48 V-5 Z" stroke="#E2E8F0" stroke-width="1.25" fill="#0F2447"></path>
+              <path d="M28 -36 L36 -28 L31 -23 L23 -31 Z M-36 28 L-28 36 L-23 31 L-31 23 Z M-36 -28 L-28 -36 L-23 -31 L-31 -23 Z M28 36 L36 28 L31 23 L23 31 Z" stroke="#E2E8F0" stroke-width="1.25" fill="#0F2447"></path>
+            </g>
+
+            <!-- Interlocking Gear 2 (Small, Top-Right) -->
+            <g transform="translate(244, 72)">
+              <circle cx="0" cy="0" r="22" stroke="#94A3B8" stroke-width="1.5" fill="#151E2E"></circle>
+              <circle cx="0" cy="0" r="7" stroke="#C9660A" stroke-width="1.5"></circle>
+              <path d="M-3 -27 H3 V-22 H-3 Z M-3 22 H3 V27 H-3 Z M-27 -3 V3 H-22 V-3 Z M22 -3 V3 H27 V-3 Z" stroke="#94A3B8" stroke-width="1.25"></path>
+            </g>
+
+            <!-- Copper Dot Accents -->
+            <circle cx="64" cy="64" r="3.5" fill="#C9660A"></circle>
+            <circle cx="112" cy="112" r="4" fill="#C9660A"></circle>
+            <circle cx="214" cy="134" r="3" fill="#C9660A"></circle>
+            <circle cx="244" cy="72" r="2.5" fill="#C9660A"></circle>
+          </svg>
+        </div>
+
+        <div class="flex flex-col gap-md">
+          <h1 class="font-display text-display text-light-on-secondary text-balance">
+            Satu akun untuk semua puzzle.
+          </h1>
+
+          <ul class="flex flex-col gap-sm">
+            <li class="flex items-center gap-sm text-body text-light-on-secondary">
+              <span class="w-9 h-9 rounded-sm bg-dark-surface border border-dark-border inline-flex items-center justify-center text-light-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+              </span>
+              <span>Riwayat &amp; wishlist tersimpan</span>
+            </li>
+            <li class="flex items-center gap-sm text-body text-light-on-secondary">
+              <span class="w-9 h-9 rounded-sm bg-dark-surface border border-dark-border inline-flex items-center justify-center text-light-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+              </span>
+              <span>Lacak paket Primus Send</span>
+            </li>
+            <li class="flex items-center gap-sm text-body text-light-on-secondary">
+              <span class="w-9 h-9 rounded-sm bg-dark-surface border border-dark-border inline-flex items-center justify-center text-light-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+              </span>
+              <span>Checkout lebih cepat</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="max-w-lg mx-auto w-full text-small text-dark-on-surface-muted">
+        © 2026 Primus Store Indonesia · Puzzle Mekanik &amp; Brain Teaser Presisi
+      </p>
+    </section>
+
+    <!-- Right Half (Warm #F8F9FB): Centered Auth Card (max 420px) -->
+    <main class="bg-light-background px-lg py-2xl flex items-center justify-center">
+      <div class="w-full max-w-[420px] flex flex-col gap-md">
+
+        <!-- Blue Info Banner -->
+        <div role="status" class="bg-badge-info-bg border border-accent rounded-sm p-sm flex items-start gap-sm text-badge-info-text">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p class="text-body font-medium text-pretty">Login diperlukan untuk checkout, keranjang Anda tetap tersimpan</p>
+        </div>
+
+        <!-- Auth Card -->
+        <section aria-label="Formulir masuk akun" class="bg-light-surface border border-light-border rounded-md p-lg card-shadow flex flex-col gap-lg">
+
+          <!-- Two Tabs: Masuk (Active) & Daftar -->
+          <div role="tablist" aria-label="Pilih mode autentikasi" class="grid grid-cols-2 border-b border-light-border">
+            <a href="#masuk" role="tab" aria-selected="true" class="inline-flex items-center justify-center min-h-[44px] text-body font-semibold text-light-secondary border-b-2 border-light-primary">
+              Masuk
+            </a>
+            <a href="#daftar" role="tab" aria-selected="false" class="inline-flex items-center justify-center min-h-[44px] text-body font-medium text-light-on-surface-muted hover:text-light-secondary">
+              Daftar
+            </a>
+          </div>
+
+          <!-- Locked-State Banner -->
+          <div role="alert" class="bg-badge-error-bg border border-destructive rounded-sm p-sm flex items-start gap-sm text-badge-error-text">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">lock</span>
+            <p class="text-small font-medium text-pretty">
+              Akun terkunci sementara selama 15 menit setelah 5 kali percobaan gagal. Gunakan &#34;Lupa kata sandi?&#34; untuk reset.
+            </p>
+          </div>
+
+          <!-- Login Form -->
+          <form class="flex flex-col gap-md" novalidate>
+            <div class="flex flex-col gap-xs">
+              <label for="login-email" class="text-body font-semibold text-light-secondary">Email</label>
+              <input id="login-email" type="email" value="raka@primus.id" placeholder="nama@email.com" class="w-full h-[44px] px-sm rounded-sm bg-light-background border border-light-border text-body text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <label for="login-password" class="text-body font-semibold text-light-secondary">Kata Sandi</label>
+                <a href="#lupa-sandi" class="text-small font-semibold text-accent hover:underline">Lupa kata sandi?</a>
+              </div>
+              <div class="relative flex items-center">
+                <input id="login-password" type="password" value="salah123" aria-invalid="true" aria-describedby="login-error" class="w-full h-[44px] pl-sm pr-12 rounded-sm bg-light-background border border-destructive text-body text-light-on-surface focus:outline-none focus:ring-2 focus:ring-destructive">
+                <button type="button" id="toggle-login-password" aria-label="Tampilkan kata sandi" class="absolute right-0 inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-light-on-surface-muted hover:text-light-secondary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <p id="login-error" class="text-small font-medium text-destructive">Email atau kata sandi salah</p>
+            </div>
+
+            <button type="submit" class="w-full min-h-[48px] px-md rounded-md bg-light-primary text-light-on-primary font-body text-body font-semibold hover:opacity-95 transition-opacity duration-state-change">
+              Masuk
+            </button>
+          </form>
+
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('toggle-login-password');
+      var input = document.getElementById('login-password');
+      if (btn && input) {
+        btn.addEventListener('click', function () {
+          var isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = isPassword ? 'visibility_off' : 'visibility';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

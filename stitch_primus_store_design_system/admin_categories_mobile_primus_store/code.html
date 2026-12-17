@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kategori &amp; Tag (Mobile) — Primus Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'destructive': '#991B1B',
+        'on-destructive': '#FFFFFF',
+        'badge-info-bg': '#DBEAFE',
+        'badge-info-text': '#1D4ED8',
+        'badge-warning-bg': '#FEF3C7',
+        'badge-warning-text': '#B45309',
+        'badge-success-bg': '#DCFCE7',
+        'badge-success-text': '#166534',
+        'badge-error-bg': '#FEE2E2',
+        'badge-error-text': '#991B1B',
+        'admin-bg': '#F8FAFC',
+        'admin-surface': '#F1F5F9',
+        'admin-border': '#E2E8F0',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F2447',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1E293B',
+        'light-surface': '#EEF2F8',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#DBE3EE',
+        'light-icon': '#94A3B8',
+        'dark-primary': '#C9660A',
+        'dark-on-primary': '#0F1725',
+        'dark-secondary': '#16325C',
+        'dark-on-secondary': '#E2E8F0',
+        'dark-background': '#0F1725',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#151E2E',
+        'dark-on-surface': '#E2E8F0',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#223047',
+        'dark-icon': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-mobile': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-price': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+    .card-shadow { box-shadow: 0 1px 2px rgba(15, 36, 71, 0.06); }
+    .sheet-shadow { box-shadow: 0 12px 32px rgba(15, 36, 71, 0.14); }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-admin-bg text-light-on-background font-body antialiased">
+
+  <div class="min-h-[884px] w-full flex flex-col bg-admin-bg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-secondary text-light-on-secondary border-b border-dark-border px-md py-xs flex items-center justify-between gap-xs">
+      <div class="flex items-center gap-xs">
+        <button id="open-drawer-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-drawer" class="min-w-[44px] min-h-[44px] rounded-md text-light-on-secondary inline-flex items-center justify-center hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+          <h1 data-design-text-token="h2" class="font-h2 text-h2 text-light-on-secondary">Kategori &amp; Tag</h1>
+        </div>
+      </div>
+
+      <button type="button" aria-label="Notifikasi" class="relative min-w-[44px] min-h-[44px] rounded-md text-light-on-secondary inline-flex items-center justify-center hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+        <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <!-- Slide-over Navy Navigation Drawer -->
+    <div id="mobile-drawer-backdrop" hidden class="fixed inset-0 z-40 bg-light-secondary/60 flex">
+      <aside id="mobile-nav-drawer" aria-label="Menu Navigasi Admin" style="width: 280px;" class="min-h-[884px] bg-light-secondary text-light-on-secondary flex flex-col border-r border-dark-border sheet-shadow" data-stitch-vh="min-h-[884px]===min-h-screen">
+        <div class="px-md py-sm border-b border-dark-border flex items-center justify-between gap-xs">
+          <div class="flex items-center gap-xs">
+            <svg class="w-7 h-7 text-light-on-secondary shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="3" y="3" width="22" height="22" rx="4"></rect>
+              <line x1="10.5" y1="3" x2="10.5" y2="25"></line>
+              <line x1="17.5" y1="3" x2="17.5" y2="25"></line>
+              <line x1="3" y1="10.5" x2="25" y2="10.5"></line>
+              <line x1="3" y1="17.5" x2="25" y2="17.5"></line>
+              <circle cx="21" cy="7" r="2" fill="#B45309" stroke="none"></circle>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-h3 text-h3 text-light-on-secondary tracking-tight">Primus Store</span>
+              <span class="font-small text-small text-dark-on-surface-muted">Admin Panel</span>
+            </div>
+          </div>
+          <button id="close-drawer-btn" type="button" aria-label="Tutup menu navigasi" class="min-w-[44px] min-h-[44px] rounded-md text-light-on-secondary inline-flex items-center justify-center hover:bg-dark-secondary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="flex-1 py-sm flex flex-col gap-1 overflow-y-auto">
+          <a href="#dashboard" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="font-body-mobile text-body-mobile">Dashboard</span>
+          </a>
+          <a href="#produk" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">extension</span>
+            <span class="font-body-mobile text-body-mobile">Produk</span>
+          </a>
+          <a href="#kategori" class="relative min-h-[44px] px-lg flex items-center gap-sm bg-dark-secondary text-light-on-secondary font-semibold">
+            <span class="absolute left-0 top-0 bottom-0 w-1 bg-light-primary" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">category</span>
+            <span class="font-body-mobile text-body-mobile font-semibold">Kategori</span>
+          </a>
+          <a href="#order" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+            <span class="font-body-mobile text-body-mobile">Order</span>
+          </a>
+          <a href="#user" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">group</span>
+            <span class="font-body-mobile text-body-mobile">User</span>
+          </a>
+          <a href="#voucher" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">confirmation_number</span>
+            <span class="font-body-mobile text-body-mobile">Voucher</span>
+          </a>
+          <a href="#laporan" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">bar_chart</span>
+            <span class="font-body-mobile text-body-mobile">Laporan Penjualan</span>
+          </a>
+          <a href="#pengaturan" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+            <span class="font-body-mobile text-body-mobile">Pengaturan</span>
+          </a>
+          <a href="#audit-log" class="min-h-[44px] px-lg flex items-center gap-sm text-dark-on-surface-muted hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+            <span class="font-body-mobile text-body-mobile">Audit Log</span>
+          </a>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- Top Tabs: Kategori / Tag -->
+    <div role="tablist" aria-label="Tab Kategori dan Tag" class="bg-white border-b border-admin-border px-md grid grid-cols-2">
+      <button id="tab-kategori" type="button" role="tab" aria-selected="true" class="min-h-[44px] border-b-2 border-light-primary text-light-primary font-body text-body font-semibold inline-flex items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+        <span>Kategori</span>
+      </button>
+      <button id="tab-tag" type="button" role="tab" aria-selected="false" class="min-h-[44px] border-b-2 border-transparent text-light-on-surface-muted font-body text-body font-semibold inline-flex items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span>
+        <span>Tag</span>
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="w-full p-md pb-2xl flex flex-col gap-md">
+
+      <!-- Panel: Kategori (Expandable Tree List) -->
+      <section id="panel-kategori" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-small text-small text-light-on-surface-muted">Maksimal 2 tingkat · Ketuk untuk buka/tutup</span>
+          <span class="font-mono text-mono-code text-light-on-surface-muted tabular-nums">6 kategori</span>
+        </div>
+
+        <!-- Expandable Parent 1: Speedcube -->
+        <details open class="bg-white border border-admin-border rounded-md card-shadow overflow-hidden">
+          <summary class="min-h-[48px] px-md py-sm flex items-center justify-between gap-xs cursor-pointer list-none bg-white border-b border-admin-border">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">expand_more</span>
+              <span class="font-body-mobile text-body-mobile font-semibold text-light-secondary">Speedcube</span>
+              <span class="px-xs py-0.5 rounded-sm bg-admin-surface font-mono text-mono-code text-light-on-surface-muted tabular-nums">24</span>
+            </div>
+            <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Aktif</span>
+          </summary>
+
+          <ul class="divide-y divide-admin-border bg-admin-bg/50">
+            <!-- Child 1: 3x3 -->
+            <li class="pl-lg pr-md py-sm flex items-center justify-between gap-xs">
+              <div class="flex items-center gap-xs">
+                <span class="w-2.5 h-px bg-admin-border" aria-hidden="true"></span>
+                <span class="font-body-mobile text-body-mobile text-light-on-background">3x3</span>
+                <span class="font-mono text-mono-code text-light-on-surface-muted tabular-nums">(14)</span>
+              </div>
+              <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Ubah</button>
+            </li>
+            <!-- Child 2: 2x2 -->
+            <li class="pl-lg pr-md py-sm flex items-center justify-between gap-xs">
+              <div class="flex items-center gap-xs">
+                <span class="w-2.5 h-px bg-admin-border" aria-hidden="true"></span>
+                <span class="font-body-mobile text-body-mobile text-light-on-background">2x2</span>
+                <span class="font-mono text-mono-code text-light-on-surface-muted tabular-nums">(6)</span>
+              </div>
+              <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Ubah</button>
+            </li>
+            <!-- Child 3: Megaminx (0 produk) -->
+            <li class="pl-lg pr-md py-sm flex items-center justify-between gap-xs">
+              <div class="flex items-center gap-xs">
+                <span class="w-2.5 h-px bg-admin-border" aria-hidden="true"></span>
+                <span class="font-body-mobile text-body-mobile text-light-on-background">Megaminx</span>
+                <span class="font-mono text-mono-code text-light-on-surface-muted tabular-nums">(0)</span>
+                <span class="px-1.5 py-0.5 rounded-sm bg-admin-surface border border-admin-border text-light-on-surface-muted font-small text-small font-semibold">Nonaktif</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Ubah</button>
+                <button type="button" aria-label="Hapus Megaminx" class="min-h-[44px] px-sm rounded-md border border-destructive/30 bg-white text-destructive font-small text-small font-semibold">Hapus</button>
+              </div>
+            </li>
+          </ul>
+        </details>
+
+        <!-- Expandable Parent 2: Kayu Burr -->
+        <details class="bg-white border border-admin-border rounded-md card-shadow overflow-hidden">
+          <summary class="min-h-[48px] px-md py-sm flex items-center justify-between gap-xs cursor-pointer list-none bg-white">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">chevron_right</span>
+              <span class="font-body-mobile text-body-mobile font-semibold text-light-secondary">Kayu Burr</span>
+              <span class="px-xs py-0.5 rounded-sm bg-admin-surface font-mono text-mono-code text-light-on-surface-muted tabular-nums">12</span>
+            </div>
+            <span class="px-xs py-0.5 rounded-sm bg-badge-success-bg text-badge-success-text font-small text-small font-semibold">Aktif</span>
+          </summary>
+
+          <ul class="divide-y divide-admin-border border-t border-admin-border bg-admin-bg/50">
+            <li class="pl-lg pr-md py-sm flex items-center justify-between gap-xs">
+              <div class="flex items-center gap-xs">
+                <span class="w-2.5 h-px bg-admin-border" aria-hidden="true"></span>
+                <span class="font-body-mobile text-body-mobile text-light-on-background">Kubus 6-Batang</span>
+                <span class="font-mono text-mono-code text-light-on-surface-muted tabular-nums">(8)</span>
+              </div>
+              <button type="button" class="min-h-[44px] px-sm rounded-md border border-admin-border bg-white text-light-secondary font-small text-small font-semibold">Ubah</button>
+            </li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Panel: Tag (Hidden until Tab Tag clicked) -->
+      <section id="panel-tag" hidden class="flex flex-col gap-md">
+        <article class="bg-white border border-admin-border rounded-md p-md card-shadow flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-small text-small font-semibold text-light-on-surface-muted uppercase tracking-wider">Level Kesulitan</span>
+            <div class="flex flex-wrap items-center gap-xs">
+              <span class="px-sm py-xs rounded-sm bg-badge-success-bg text-badge-success-text font-body text-body font-semibold">Pemula</span>
+              <span class="px-sm py-xs rounded-sm bg-badge-warning-bg text-badge-warning-text font-body text-body font-semibold">Menengah</span>
+              <span class="px-sm py-xs rounded-sm bg-badge-info-bg text-badge-info-text font-body text-body font-semibold">Mahir</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs pt-sm border-t border-admin-border">
+            <span class="font-small text-small font-semibold text-light-on-surface-muted uppercase tracking-wider">Bahan Utama</span>
+            <div class="flex flex-wrap items-center gap-xs">
+              <span class="px-sm py-xs rounded-sm bg-light-surface border border-light-border text-light-secondary font-body text-body font-semibold">Kayu</span>
+              <span class="px-sm py-xs rounded-sm bg-light-surface border border-light-border text-light-secondary font-body text-body font-semibold">Plastik ABS</span>
+              <span class="px-sm py-xs rounded-sm bg-light-surface border border-light-border text-light-secondary font-body text-body font-semibold">Logam</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Floating Copper "Tambah" Button (Opens Bottom Sheet Form) -->
+    <button id="open-sheet-btn" type="button" class="fixed bottom-md right-md z-20 min-h-[44px] px-md py-sm rounded-md bg-light-primary text-light-on-primary sheet-shadow inline-flex items-center gap-xs hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+      <span class="font-body text-body font-semibold">Tambah</span>
+    </button>
+
+    <!-- Bottom Sheet Form: Tambah Kategori -->
+    <div id="bottom-sheet-backdrop" hidden class="fixed inset-0 z-50 bg-light-secondary/60 flex items-end">
+      <section role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="w-full bg-white border-t border-admin-border rounded-t-lg p-lg sheet-shadow flex flex-col gap-md">
+        <header class="flex items-center justify-between pb-xs border-b border-admin-border">
+          <h2 id="sheet-title" class="font-h2 text-h2 text-light-secondary">Tambah Kategori</h2>
+          <button id="close-sheet-btn" type="button" aria-label="Tutup form" class="min-w-[44px] min-h-[44px] rounded-md text-light-on-surface-muted inline-flex items-center justify-center hover:bg-admin-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <form class="flex flex-col gap-sm" onsubmit="return false;">
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-body font-semibold text-light-secondary">Nama Kategori</span>
+            <input type="text" placeholder="Contoh: Gear Puzzle 4x4" class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white text-body-mobile">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-body font-semibold text-light-secondary">Kategori Induk</span>
+            <select class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-white text-body-mobile">
+              <option selected>Tidak ada (Kategori Utama)</option>
+              <option>Speedcube</option>
+              <option>Kayu Burr</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-body font-semibold text-light-secondary">Slug</span>
+            <input type="text" placeholder="gear-puzzle-4x4" class="h-[44px] w-full px-sm rounded-sm border border-admin-border bg-admin-bg font-mono text-mono-code">
+          </label>
+
+          <div class="flex items-center gap-sm pt-xs">
+            <button id="cancel-sheet-btn" type="button" class="flex-1 min-h-[44px] rounded-md border border-light-secondary bg-white text-light-secondary font-body text-body font-semibold">
+              Batal
+            </button>
+            <button type="submit" class="flex-1 min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-body text-body font-semibold">
+              Simpan
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var openDrawerBtn = document.getElementById('open-drawer-btn');
+      var closeDrawerBtn = document.getElementById('close-drawer-btn');
+      var drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+      if (openDrawerBtn && closeDrawerBtn && drawerBackdrop) {
+        openDrawerBtn.addEventListener('click', function () {
+          drawerBackdrop.hidden = false;
+          openDrawerBtn.setAttribute('aria-expanded', 'true');
+        });
+        closeDrawerBtn.addEventListener('click', function () {
+          drawerBackdrop.hidden = true;
+          openDrawerBtn.setAttribute('aria-expanded', 'false');
+        });
+        drawerBackdrop.addEventListener('click', function (e) {
+          if (e.target === drawerBackdrop) {
+            drawerBackdrop.hidden = true;
+            openDrawerBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var tabKategori = document.getElementById('tab-kategori');
+      var tabTag = document.getElementById('tab-tag');
+      var panelKategori = document.getElementById('panel-kategori');
+      var panelTag = document.getElementById('panel-tag');
+      if (tabKategori && tabTag && panelKategori && panelTag) {
+        tabKategori.addEventListener('click', function () {
+          tabKategori.setAttribute('aria-selected', 'true');
+          tabKategori.className = 'min-h-[44px] border-b-2 border-light-primary text-light-primary font-body text-body font-semibold inline-flex items-center justify-center gap-xs';
+          tabTag.setAttribute('aria-selected', 'false');
+          tabTag.className = 'min-h-[44px] border-b-2 border-transparent text-light-on-surface-muted font-body text-body font-semibold inline-flex items-center justify-center gap-xs';
+          panelKategori.hidden = false;
+          panelTag.hidden = true;
+        });
+        tabTag.addEventListener('click', function () {
+          tabTag.setAttribute('aria-selected', 'true');
+          tabTag.className = 'min-h-[44px] border-b-2 border-light-primary text-light-primary font-body text-body font-semibold inline-flex items-center justify-center gap-xs';
+          tabKategori.setAttribute('aria-selected', 'false');
+          tabKategori.className = 'min-h-[44px] border-b-2 border-transparent text-light-on-surface-muted font-body text-body font-semibold inline-flex items-center justify-center gap-xs';
+          panelTag.hidden = false;
+          panelKategori.hidden = true;
+        });
+      }
+
+      var openSheetBtn = document.getElementById('open-sheet-btn');
+      var closeSheetBtn = document.getElementById('close-sheet-btn');
+      var cancelSheetBtn = document.getElementById('cancel-sheet-btn');
+      var sheetBackdrop = document.getElementById('bottom-sheet-backdrop');
+      if (openSheetBtn && sheetBackdrop) {
+        openSheetBtn.addEventListener('click', function () { sheetBackdrop.hidden = false; });
+        if (closeSheetBtn) closeSheetBtn.addEventListener('click', function () { sheetBackdrop.hidden = true; });
+        if (cancelSheetBtn) cancelSheetBtn.addEventListener('click', function () { sheetBackdrop.hidden = true; });
+        sheetBackdrop.addEventListener('click', function (e) {
+          if (e.target === sheetBackdrop) sheetBackdrop.hidden = true;
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>
